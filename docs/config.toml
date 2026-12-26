@@ -21,6 +21,9 @@ github = "https://github.com/ck3mp3r"
 email = "christian.kemper@pm.me"
 is_netlify = false
 
+# Render `mermaid` code fences in the browser with the mermaid ESM bundle
+mermaid = true
+
 # SEO and meta
 title_separator = "|"
 title_addition = "Kubernetes controllers written in Nushell"
