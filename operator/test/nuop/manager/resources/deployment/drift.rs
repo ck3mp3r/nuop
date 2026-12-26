@@ -12,10 +12,10 @@ fn test_has_drifted_comprehensive() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
@@ -28,10 +28,10 @@ fn test_has_drifted_comprehensive() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(&existing, &desired_different_annotation));
@@ -46,17 +46,17 @@ fn test_has_drifted_comprehensive() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(3),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(&existing, &desired_different_replicas));
 
     // Test container image drift
     let existing_with_containers = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -69,12 +69,12 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
     let desired_different_image = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -87,7 +87,7 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(
@@ -97,7 +97,7 @@ fn test_has_drifted_comprehensive() {
 
     // Test container env drift
     let existing_with_env = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -114,12 +114,12 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
     let desired_different_env = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -136,14 +136,14 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(&existing_with_env, &desired_different_env));
 
     // Test volume mounts drift
     let existing_with_mounts = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -160,12 +160,12 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
     let desired_different_mounts = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     containers: vec![Container {
@@ -182,7 +182,7 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(
@@ -192,7 +192,7 @@ fn test_has_drifted_comprehensive() {
 
     // Test volume drift
     let existing_with_volumes = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     volumes: Some(vec![Volume {
@@ -209,12 +209,12 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
     let desired_different_volumes = Deployment {
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             template: PodTemplateSpec {
                 spec: Some(PodSpec {
                     volumes: Some(vec![Volume {
@@ -231,7 +231,7 @@ fn test_has_drifted_comprehensive() {
                 ..Default::default()
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(has_drifted(
@@ -249,10 +249,10 @@ fn test_has_drifted_comprehensive() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
     assert!(!has_drifted(&existing, &identical));

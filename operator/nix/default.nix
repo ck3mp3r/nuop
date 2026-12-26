@@ -19,7 +19,7 @@
     finalArgs = {doCheck = false;};
     checks = {
       nextest = {nativeCheckInputs = [pkgs.nushell];};
-      clippy = {};
+      clippy = {cargoClippyExtraArgs = "--all-targets -- -D warnings";};
       fmt = {};
     };
   };

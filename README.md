@@ -6,11 +6,12 @@ The Nushell Operator (nuop) enables you to build Kubernetes controllers using [N
 
 ## 📚 Documentation
 
-- **[Complete Documentation](docs/README.md)** - Full documentation index
-- **[Development Guide](docs/development/README.md)** - Get started in minutes
-- **[Script Development Guide](docs/scripting/README.md)** - Write your own operators
+- **[Documentation Site](https://ck3mp3r.github.io/nuop/)** - Full documentation, guides, and reference
+- **[Architecture](docs/content/docs/getting-started/architecture.md)** - System design, components, and how the operator reconciles resources
+- **[Development Guide](docs/content/docs/development/_index.md)** - Get started in minutes
+- **[Script Development Tutorial](docs/content/docs/scripting/tutorial.md)** - Write your own operators
 - **[Examples](docs/examples/README.md)** - Sample configurations and patterns
-- **[Testing](docs/development/testing.md)** - Test organization and how to run the suite
+- **[Testing](docs/content/docs/development/testing.md)** - Test organization and how to run the suite
 
 ## 🚀 Quick Start
 
@@ -34,8 +35,8 @@ op-tests        # Run tests
 
 **Manager + Managed Mode**: Dynamic provisioning system where a manager watches `NuOperator` custom resources and creates managed operator deployments that fetch scripts from external sources.
 
-See the [complete documentation](docs/README.md) for detailed deployment approaches and architecture.
+See the [documentation site](https://ck3mp3r.github.io/nuop/) for detailed deployment approaches and architecture.
 
 ## Contributing
 
-See our [Contributing Guide](docs/development/contributing.md) for development setup and submission process.
+See our [Contributing Guide](docs/content/docs/development/contributing.md) for development setup and submission process.

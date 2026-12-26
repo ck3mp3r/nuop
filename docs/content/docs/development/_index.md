@@ -1,4 +1,11 @@
-# Development Guide
++++
+title = "Development"
+description = "Set up the development environment and work with the nuop codebase."
+sort_by = "weight"
+template = "docs/section.html"
+weight = 5
+draft = false
++++
 
 This guide covers setting up your development environment and working with the Nushell Operator codebase.
 
@@ -47,7 +54,7 @@ The project uses Nix flakes for reproducible development environments with two c
 | `op-buildx` | Build and push multi-arch Docker images |
 | `op-tests` | Run all tests (default profile) |
 | `op-tests-ci` | Run all tests with the CI profile (JUnit XML) |
-| `op-coverage` | Generate code coverage report ([docs](coverage.md)) |
+| `op-coverage` | Generate code coverage report ([docs](@/docs/development/coverage.md)) |
 | `op-clippy` | Run Rust linter |
 | `op-fmt` | Format Rust code |
 | `op-crds` | Generate CRD manifests |
@@ -90,7 +97,7 @@ cargo nextest run --manifest-path operator/Cargo.toml standard
 op-coverage
 ```
 
-See [testing.md](testing.md) for the test organization and [coverage.md](coverage.md) for coverage tooling.
+See [testing.md](@/docs/development/testing.md) for the test organization and [coverage.md](@/docs/development/coverage.md) for coverage tooling.
 
 ## Local Development Workflow
 
@@ -114,6 +121,16 @@ nix develop .#ci
 # Show all available outputs
 nix flake show
 ```
+
+### Checks
+
+`nix flake check` builds the checks defined in `operator/nix/default.nix`:
+
+- `nextest` — `cargo nextest run`, the full unit suite; Nushell is on `PATH`, so script-execution tests run
+- `clippy` — `cargo clippy --locked --all-targets -- -D warnings`
+- `fmt` — `cargo fmt -- --check`
+
+Run a single check with `nix build .#checks.<system>.nextest` (substitute `clippy` or `fmt` for the others).
 
 ## Project Structure
 
@@ -146,7 +163,7 @@ nix flake show
 echo '{}' | nu docs/examples/your-script/scripts/mod.nu config
 
 # Test with sample resource
-cat test-resource.yaml | nu docs/examples/your-script/scripts/mod.nu reconcile
+cat test-resource.yaml | nu --stdin docs/examples/your-script/scripts/mod.nu reconcile
 ```
 
 **Common script errors:**
@@ -163,4 +180,4 @@ For general Kubernetes debugging, see:
 
 ## Contributing
 
-See [contributing.md](contributing.md) for the PR process, code style, and commit conventions.
+See [contributing.md](@/docs/development/contributing.md) for the PR process, code style, and commit conventions.

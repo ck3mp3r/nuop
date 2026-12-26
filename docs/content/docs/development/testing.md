@@ -1,4 +1,13 @@
-# Testing Guide
++++
+title = "Testing"
+description = "Test organization, nextest profiles, and the mock and script-execution test patterns."
+weight = 1
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 This guide covers the test organization and testing strategies for the Nushell Operator.
 
@@ -37,6 +46,8 @@ cargo nextest run --manifest-path operator/Cargo.toml manager
 # Run tests matching a pattern
 cargo nextest run --manifest-path operator/Cargo.toml test_reconcile
 ```
+
+`nix flake check` runs the same checks through the flake: `nextest` runs the full unit suite with Nushell on `PATH`, so script-execution tests run; `clippy` runs `cargo clippy --locked --all-targets -- -D warnings`; `fmt` runs `cargo fmt -- --check`. Run one check alone with `nix build .#checks.<system>.nextest`.
 
 ## Test Categories
 
@@ -77,11 +88,11 @@ Test each script function independently to ensure they behave correctly:
 # Test configuration function
 echo '{}' | nu docs/examples/my-operator/scripts/mod.nu config
 
-# Test reconcile with sample data
-cat test-data/configmap.yaml | nu docs/examples/my-operator/scripts/mod.nu reconcile
+# Test reconcile with sample data (the operator passes --stdin)
+cat test-data/configmap.yaml | nu --stdin docs/examples/my-operator/scripts/mod.nu reconcile
 
 # Test finalize with deletion scenario
-cat test-data/deleting-configmap.yaml | nu docs/examples/my-operator/scripts/mod.nu finalize
+cat test-data/deleting-configmap.yaml | nu --stdin docs/examples/my-operator/scripts/mod.nu finalize
 ```
 
 ### Creating Test Data
@@ -144,7 +155,7 @@ def test_config [script_path: string] {
 # Test reconcile function behavior
 def test_reconcile [script_path: string, test_data: string] {
     print $"Testing reconcile for ($script_path)"
-    let result = (cat $test_data | nu $"($script_path)/mod.nu" reconcile | complete)
+    let result = (cat $test_data | nu --stdin $"($script_path)/mod.nu" reconcile | complete)
 
     # Check exit code (0 or 2 are valid)
     if $result.exit_code not-in [0, 2] {
@@ -193,6 +204,8 @@ kubectl create namespace nuop-test
 kubectl apply -f test-resources.yaml -n nuop-test
 
 # Monitor operator logs
+# app.kubernetes.io/name=nuop selects the standard-mode example Deployments only;
+# chart Deployments are labelled app=<name>-<mode>, manager-managed ones app=<name>
 kubectl logs -l app.kubernetes.io/name=nuop -f
 
 # Verify results
@@ -211,8 +224,8 @@ Test your script functions independently before running them in the operator:
 ```bash
 # Test each function individually
 echo '{}' | nu scripts/my-operator/mod.nu config
-echo 'test resource yaml' | nu scripts/my-operator/mod.nu reconcile
-echo 'deleting resource yaml' | nu scripts/my-operator/mod.nu finalize
+echo 'test resource yaml' | nu --stdin scripts/my-operator/mod.nu reconcile
+echo 'deleting resource yaml' | nu --stdin scripts/my-operator/mod.nu finalize
 ```
 
 ### 2. Use Representative Test Data
@@ -238,6 +251,6 @@ For general Kubernetes testing strategies and broader testing approaches, see:
 
 ## Related Documentation
 
-- [Development Guide](README.md)
-- [Code Coverage](coverage.md)
-- [Contributing](contributing.md)
+- [Development Guide](@/docs/development/_index.md)
+- [Code Coverage](@/docs/development/coverage.md)
+- [Contributing](@/docs/development/contributing.md)

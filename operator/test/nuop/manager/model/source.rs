@@ -9,7 +9,7 @@ fn test_source_serializes_source_type() -> Result<(), Box<dyn std::error::Error>
         credentials: None,
     };
 
-    let yaml = serde_yaml::to_string(&source)?;
+    let yaml = noyalib::to_string(&source)?;
     assert!(yaml.contains("source_type: scripts"), "yaml was: {yaml}");
 
     let source = Source {
@@ -17,7 +17,7 @@ fn test_source_serializes_source_type() -> Result<(), Box<dyn std::error::Error>
         ..source
     };
 
-    let yaml = serde_yaml::to_string(&source)?;
+    let yaml = noyalib::to_string(&source)?;
     assert!(yaml.contains("source_type: crds"), "yaml was: {yaml}");
 
     Ok(())
@@ -26,7 +26,7 @@ fn test_source_serializes_source_type() -> Result<(), Box<dyn std::error::Error>
 #[test]
 fn test_source_deserializes_default_source_type() -> Result<(), Box<dyn std::error::Error>> {
     let yaml = "location: https://github.com/test/repo\npath: test/path\n";
-    let source: Source = serde_yaml::from_str(yaml)?;
+    let source: Source = noyalib::from_str(yaml)?;
 
     assert!(matches!(source.source_type, SourceType::Scripts));
 

@@ -69,7 +69,7 @@ pub(crate) fn generate_deployment(
             annotations: meta.annotations.clone(),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             selector: LabelSelector {
                 match_labels: Some(BTreeMap::from([("app".to_string(), meta.name.to_string())])),
@@ -111,79 +111,77 @@ pub(crate) fn generate_deployment(
                 }),
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     }
 }
 
 pub(crate) fn has_drifted(existing: &Deployment, desired: &Deployment) -> bool {
-    let existing_spec = existing.spec.as_ref();
-    let desired_spec = desired.spec.as_ref();
+    let existing_spec = &existing.spec;
+    let desired_spec = &desired.spec;
 
-    if let (Some(existing_spec), Some(desired_spec)) = (existing_spec, desired_spec) {
-        if existing_spec.replicas != desired_spec.replicas {
-            debug!(
-                "Replicas have diverged: existing {:?} vs. desired {:?}",
-                existing_spec.replicas, desired_spec.replicas
-            );
+    if existing_spec.replicas != desired_spec.replicas {
+        debug!(
+            "Replicas have diverged: existing {:?} vs. desired {:?}",
+            existing_spec.replicas, desired_spec.replicas
+        );
+        return true;
+    }
+
+    if existing.metadata.annotations != desired.metadata.annotations {
+        debug!(
+            "Annotations have diverged: {:?} vs. {:?}",
+            existing.metadata.annotations, desired.metadata.annotations
+        );
+        return true;
+    }
+
+    let existing_volumes = existing_spec
+        .template
+        .spec
+        .as_ref()
+        .map(|pod_spec| pod_spec.volumes.as_slice())
+        .unwrap_or(&[]);
+    let desired_volumes = desired_spec
+        .template
+        .spec
+        .as_ref()
+        .map(|pod_spec| pod_spec.volumes.as_slice())
+        .unwrap_or(&[]);
+    for (existing, desired) in existing_volumes.iter().zip(desired_volumes.iter()) {
+        if existing != desired {
+            debug!("Volumes have diverged: {:?} vs. {:?}", existing, desired);
             return true;
         }
+    }
 
-        if existing.metadata.annotations != desired.metadata.annotations {
-            debug!(
-                "Annotations have diverged: {:?} vs. {:?}",
-                existing.metadata.annotations, desired.metadata.annotations
-            );
-            return true;
-        }
+    let existing_containers = &existing_spec.template.spec.as_ref().map(|s| &s.containers);
+    let desired_containers = &desired_spec.template.spec.as_ref().map(|s| &s.containers);
 
-        let existing_volumes = existing_spec
-            .template
-            .spec
-            .as_ref()
-            .map(|pod_spec| pod_spec.volumes.as_slice())
-            .unwrap_or(&[]);
-        let desired_volumes = desired_spec
-            .template
-            .spec
-            .as_ref()
-            .map(|pod_spec| pod_spec.volumes.as_slice())
-            .unwrap_or(&[]);
-        for (existing, desired) in existing_volumes.iter().zip(desired_volumes.iter()) {
-            if existing != desired {
-                debug!("Volumes have diverged: {:?} vs. {:?}", existing, desired);
+    if let (Some(existing_containers), Some(desired_containers)) =
+        (existing_containers, desired_containers)
+    {
+        for (existing, desired) in existing_containers.iter().zip(desired_containers.iter()) {
+            if existing.image != desired.image {
+                debug!(
+                    "Container images have diverged: {:?} vs. {:?}",
+                    existing.image, desired.image
+                );
                 return true;
             }
-        }
-
-        let existing_containers = &existing_spec.template.spec.as_ref().map(|s| &s.containers);
-        let desired_containers = &desired_spec.template.spec.as_ref().map(|s| &s.containers);
-
-        if let (Some(existing_containers), Some(desired_containers)) =
-            (existing_containers, desired_containers)
-        {
-            for (existing, desired) in existing_containers.iter().zip(desired_containers.iter()) {
-                if existing.image != desired.image {
-                    debug!(
-                        "Container images have diverged: {:?} vs. {:?}",
-                        existing.image, desired.image
-                    );
-                    return true;
-                }
-                if existing.env != desired.env {
-                    debug!(
-                        "Container environment variables have diverged: {:?} vs. {:?}",
-                        existing.env, desired.env
-                    );
-                    return true;
-                }
-                if existing.volume_mounts != desired.volume_mounts {
-                    debug!(
-                        "Container volume mounts have diverged: {:?} vs. {:?}",
-                        existing.volume_mounts, desired.volume_mounts
-                    );
-                    return true;
-                }
+            if existing.env != desired.env {
+                debug!(
+                    "Container environment variables have diverged: {:?} vs. {:?}",
+                    existing.env, desired.env
+                );
+                return true;
+            }
+            if existing.volume_mounts != desired.volume_mounts {
+                debug!(
+                    "Container volume mounts have diverged: {:?} vs. {:?}",
+                    existing.volume_mounts, desired.volume_mounts
+                );
+                return true;
             }
         }
     }

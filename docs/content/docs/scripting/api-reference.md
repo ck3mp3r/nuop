@@ -1,24 +1,35 @@
-# Script API Reference
++++
+title = "Script API Reference"
+description = "The script protocol: input/output, exit codes, the config record, and environment variables."
+weight = 2
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 The authoritative reference for the Nushell Operator script protocol: input/output format, exit codes, the configuration object, environment variables, common patterns, best practices, and debugging.
 
 ## Input/Output Format
 
-Scripts receive and output resources as JSON via stdin/stdout:
+Scripts receive the resource as YAML on stdin. Nothing the script writes to stdout is applied:
 
-- **Input**: Kubernetes resource as JSON on stdin
-- **Output**: Modified resource as JSON on stdout (for reconcile/finalize)
-- **Logging**: Use `print` for log messages (goes to stderr)
+- **Input**: Kubernetes resource as YAML on stdin
+- **Output**: No output is read back. stdout is logged at info level and stderr at error level. The script changes the cluster itself, for example with `kubectl`
+- **Logging**: Use `print` for log messages. Nushell writes `print` to stdout, so the lines show up in the operator log
 
 ## Exit Codes
 
-Scripts must exit with specific codes to indicate results:
+The exit code is the only script result the operator acts on:
 
 | Exit Code | Meaning |
 |-----------|---------|
-| 0 | Success, no changes made |
-| 1 | Error occurred |
-| 2 | Success, changes made to resource |
+| 0 | Success, no changes made — requeue after `requeue_after_noop` (default 300 s) |
+| 1 | Error occurred — the reconciliation fails and the resource is retried after 300 s |
+| 2 | Success, changes made — requeue after `requeue_after_change` (default 10 s) |
+
+Any other exit code is treated as an error.
 
 ## Configuration Object
 
@@ -33,18 +44,13 @@ The `config` function must return a record with these fields:
 | `labelSelectors` | record | No | Label selector to filter resources |
 | `fieldSelectors` | record | No | Field selector to filter resources |
 | `finalizer` | string | No | Finalizer name for cleanup handling |
+| `namespace` | string | No | Parsed but not used — the controller watches all namespaces |
 | `requeue_after_change` | int | No | Requeue interval after changes (default: 10) |
 | `requeue_after_noop` | int | No | Requeue interval when no changes (default: 300) |
 
 ## Environment Variables
 
-Scripts have access to these environment variables:
-
-| Variable | Description |
-|----------|-------------|
-| `KUBECONFIG` | Path to Kubernetes config file |
-| `NAMESPACE` | Namespace the operator is running in |
-| `LOG_LEVEL` | Log level configuration |
+The operator adds no environment variables when it runs a script: `ProcessExecutor` spawns `nu` with the operator's own environment. A script therefore sees whatever the operator process sees — for example `KUBECONFIG` in the local dev shell. The operator does not define `NAMESPACE`.
 
 ## Common Patterns
 
@@ -97,7 +103,6 @@ def "main reconcile" [] {
 
     # Do processing...
     let updated = ($resource | upsert metadata.annotations.processed "true")
-    $updated | to json
     exit 2
 }
 ```
@@ -116,7 +121,6 @@ def "main reconcile" [] {
 
         # Success - update resource
         let updated = ($resource | upsert status.result $result)
-        $updated | to json
         exit 2
 
     } catch { |err|
@@ -125,7 +129,6 @@ def "main reconcile" [] {
 
         # Update resource with error status
         let updated = ($resource | upsert status.error $err.msg)
-        $updated | to json
         exit 2
     }
 }
@@ -161,7 +164,7 @@ data:
 EOF
 
 # Get resource and test script
-kubectl get configmap test-configmap -o json | nu docs/examples/my-operator/scripts/mod.nu reconcile
+kubectl get configmap test-configmap -o yaml | nu --stdin docs/examples/my-operator/scripts/mod.nu reconcile
 ```
 
 ### Local Development
@@ -174,6 +177,8 @@ NUOP_SOURCES_PATH=$PWD/docs/examples op-run-standard
 
 # Apply test resources and observe logs
 kubectl apply -f test-resources.yaml
+# app.kubernetes.io/name=nuop selects the standard-mode example Deployments only;
+# chart Deployments are labelled app=<name>-<mode>, manager-managed ones app=<name>
 kubectl logs -l app.kubernetes.io/name=nuop -f
 ```
 
@@ -211,15 +216,17 @@ kubectl logs -l app.kubernetes.io/name=nuop -f
 ### Common Issues
 
 1. **Script not found**: Check directory structure and mod.nu exists
-2. **Invalid JSON output**: Ensure reconcile/finalize outputs valid JSON
-3. **Wrong exit codes**: Use 0, 1, or 2 only
-4. **Infinite loops**: Check requeue logic and exit conditions
+2. **Wrong exit codes**: Use 0, 1, or 2 only; any other code fails the reconciliation
+3. **Infinite loops**: Check requeue logic and exit conditions
 
 ### Debugging Techniques
 
 ```bash
-# Test script directly
-echo '{"test": "data"}' | nu docs/examples/my-operator/scripts/mod.nu reconcile
+# Test script directly with a YAML resource on stdin
+echo 'apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test' | nu --stdin docs/examples/my-operator/scripts/mod.nu reconcile
 
 # Check script syntax
 nu --ide-check 100 docs/examples/my-operator/scripts/mod.nu
@@ -227,7 +234,7 @@ nu --ide-check 100 docs/examples/my-operator/scripts/mod.nu
 # Run with verbose logging
 LOG_LEVEL=debug op-run-standard
 
-# Examine operator logs
+# Examine operator logs (standard-mode examples; chart Deployments use app=<name>-<mode>, manager-managed app=<name>)
 kubectl logs -l app.kubernetes.io/name=nuop --tail=100 -f
 ```
 
@@ -258,6 +265,6 @@ Combine multiple related scripts in a single operator deployment for coordinated
 
 ## Related Documentation
 
-- [Script Development Tutorial](README.md)
-- [Examples](examples.md)
-- [Deployment Overview](../deployment/README.md)
+- [Script Development Tutorial](@/docs/scripting/tutorial.md)
+- [Examples](@/docs/scripting/examples.md)
+- [Deployment Overview](@/docs/deployment/_index.md)

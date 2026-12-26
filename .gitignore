@@ -8,6 +8,7 @@ tmp
 
 target
 result
+docs/public/
 
 kind/kube.config
 

@@ -1,6 +1,15 @@
-# Automatic CRD Installation
++++
+title = "Automatic CRD Installation"
+description = "Install CRDs from /sources/**/crds/ before controllers start."
+weight = 3
+draft = false
+template = "docs/page.html"
 
-The Nushell Operator supports automatic installation of Custom Resource Definitions (CRDs) in both [Standard mode](standard-mode.md) and [Manager/Managed mode](managed-mode.md). This feature simplifies deployment of operators that manage custom resources.
+[extra]
+toc = true
++++
+
+The Nushell Operator supports automatic installation of Custom Resource Definitions (CRDs) in both [Standard mode](@/docs/deployment/standard-mode.md) and [Manager/Managed mode](@/docs/deployment/managed-mode.md). This feature simplifies deployment of operators that manage custom resources.
 
 ## Overview
 
@@ -242,12 +251,12 @@ kubectl apply --dry-run=client -f crds/mycrd.yaml
 
 See complete examples in:
 
-- [docs/examples/templates/custom-crd-operator.yaml](../examples/templates/custom-crd-operator.yaml) - Full example with CRD, operator, and deployment
+- [docs/examples/templates/custom-crd-operator.yaml](https://github.com/ck3mp3r/nuop/blob/main/docs/examples/templates/custom-crd-operator.yaml) - Full example with CRD, operator, and deployment
 
 ## Related Documentation
 
-- [Deployment Overview](README.md)
-- [Standard Mode](standard-mode.md)
-- [Manager + Managed Mode](managed-mode.md)
-- [Script Development Guide](../scripting/README.md)
-- [Examples](../examples/README.md)
+- [Deployment Overview](@/docs/deployment/_index.md)
+- [Standard Mode](@/docs/deployment/standard-mode.md)
+- [Manager + Managed Mode](@/docs/deployment/managed-mode.md)
+- [Script Development Guide](@/docs/scripting/tutorial.md)
+- [Examples](@/docs/examples/_index.md)

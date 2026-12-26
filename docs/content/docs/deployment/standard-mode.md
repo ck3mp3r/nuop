@@ -1,4 +1,13 @@
-# Standard Mode Deployment
++++
+title = "Standard Mode"
+description = "Deploy self-contained operators with scripts bundled into a custom container image."
+weight = 1
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 Deploy self-contained operators with scripts bundled into a custom container image. This is the recommended mode for most production deployments.
 
@@ -280,7 +289,7 @@ rules:
 
 ## Related Documentation
 
-- [Deployment Overview](README.md)
-- [Manager + Managed Mode](managed-mode.md)
-- [Automatic CRD Installation](crd-auto-installation.md)
-- [Script Development Guide](../scripting/README.md)
+- [Deployment Overview](@/docs/deployment/_index.md)
+- [Manager + Managed Mode](@/docs/deployment/managed-mode.md)
+- [Automatic CRD Installation](@/docs/deployment/crd-auto-installation.md)
+- [Script Development Guide](@/docs/scripting/tutorial.md)

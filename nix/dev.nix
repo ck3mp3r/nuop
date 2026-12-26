@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  pkgs,
+  zola,
+  ...
+}: let
   tools = import ./tools.nix {inherit pkgs;};
 
   cluster-start = pkgs.writeScriptBin "cluster-start" ''
@@ -83,6 +87,7 @@ in {
       tilt
       cargo-llvm-cov
       cargo-nextest
+      zola
     ]
     ++ [
       cluster-start
