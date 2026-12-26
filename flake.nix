@@ -29,6 +29,7 @@
           inherit
             inputs
             system
+            pkgs
             cargoToml
             cargoLock
             overlays
@@ -58,6 +59,7 @@
           };
       in {
         packages = operatorPackages.packages;
+        checks = operatorPackages.checks;
 
         devShells.default = mkShellFromConfig devShellConfig;
         devShells.ci = mkShellFromConfig ciShellConfig;

@@ -1,6 +1,7 @@
 {
   inputs,
   system,
+  pkgs,
   cargoToml,
   cargoLock,
   overlays,
@@ -16,6 +17,11 @@
     src = ../.;
     pname = "operator";
     finalArgs = {doCheck = false;};
+    checks = {
+      nextest = {nativeCheckInputs = [pkgs.nushell];};
+      clippy = {};
+      fmt = {};
+    };
   };
 
   toolchain = inputs.rustnix.lib.rust.mkToolchain {
@@ -23,6 +29,6 @@
     extras = ["rustfmt" "clippy" "rust-analyzer" "llvm-tools-preview"];
   };
 in {
-  packages = build.packages;
+  inherit (build) packages checks;
   inherit toolchain;
 }
