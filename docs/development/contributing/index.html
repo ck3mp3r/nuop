@@ -640,17 +640,71 @@ User-facing docs are updated</li>
   const blocks = document.querySelectorAll("pre > code[data-lang='mermaid']");
 
   if (blocks.length > 0) {
-    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+    const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    // Colours mirror the adidoks palette: light body #fff, text #1d2d35, pre #fbf7f0;
+    // dark body #212529, text #dee2e6, pre #1b1f22.
+    const LIGHT = {
+      background: "#ffffff",
+      textColor: "#1d2d35",
+      primaryColor: "#fbf7f0",
+      primaryTextColor: "#1d2d35",
+      primaryBorderColor: "#ced4da",
+      lineColor: "#1d2d35",
+      secondaryColor: "#f8f9fa",
+      tertiaryColor: "#e9ecef",
+    };
+    const DARK = {
+      background: "#212529",
+      textColor: "#dee2e6",
+      primaryColor: "#343a40",
+      primaryTextColor: "#dee2e6",
+      primaryBorderColor: "#6c757d",
+      lineColor: "#dee2e6",
+      secondaryColor: "#1b1f22",
+      tertiaryColor: "#495057",
+    };
+
+    const isDark = () => document.body.classList.contains("dark");
+
+    const { default: mermaid } = await import(MERMAID_URL);
 
     for (const code of blocks) {
       const diagram = document.createElement("div");
       diagram.className = "mermaid";
+      diagram.dataset.diagram = code.textContent;
       diagram.textContent = code.textContent;
       code.parentElement.replaceWith(diagram);
     }
 
-    mermaid.initialize({ startOnLoad: false });
-    await mermaid.run({ querySelector: ".mermaid" });
+    // `darkMode` is a boolean switch in mermaid v11, which this site pins; v13
+    // changed its meaning.
+    const renderDiagrams = async (mermaid) => {
+      const nodes = document.querySelectorAll(".mermaid");
+      for (const node of nodes) {
+        node.removeAttribute("data-processed");
+        node.textContent = node.dataset.diagram;
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        darkMode: isDark(),
+        themeVariables: isDark() ? DARK : LIGHT,
+      });
+      await mermaid.run({ nodes });
+    };
+
+    try {
+      await renderDiagrams(mermaid);
+    } catch (e) {
+      console.error(e);
+    }
+
+    document.getElementById("mode")?.addEventListener("click", () => {
+      requestAnimationFrame(() => {
+        renderDiagrams(mermaid).catch((e) => console.error(e));
+      });
+    });
   }
 </script>
 
