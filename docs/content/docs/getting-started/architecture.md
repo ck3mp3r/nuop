@@ -15,23 +15,16 @@ This document provides a comprehensive overview of the Nushell Operator (nuop) a
 
 The Nushell Operator enables building Kubernetes controllers using Nushell scripts instead of traditional programming languages. It bridges the gap between Kubernetes APIs and shell scripting by providing a framework for script-based reconciliation.
 
-```
-┌────────────────────────────────────────────────┐
-│                Kubernetes Cluster              │
-│                                                │
-│  ┌─────────────────┐    ┌─────────────────┐    │
-│  │   Resources     │    │   nuop          │    │
-│  │  (ConfigMaps,   │◄──►│   Operator      │    │
-│  │   Secrets, etc) │    │   Pod(s)        │    │
-│  └─────────────────┘    └─────────────────┘    │
-│                                 │              │
-│                                 ▼              │
-│                    ┌─────────────────┐         │
-│                    │   Nushell       │         │
-│                    │   Scripts       │         │
-│                    │  (mod.nu files) │         │
-│                    └─────────────────┘         │
-└────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph cluster["Kubernetes Cluster"]
+        resources["Resources<br/>ConfigMaps, Secrets, etc"]
+        operator["nuop Operator<br/>Pod(s)"]
+        scripts["Nushell Scripts<br/>mod.nu files"]
+
+        resources <--> operator
+        operator --> scripts
+    end
 ```
 
 ## Core Components
@@ -83,22 +76,12 @@ Each script implements three main functions:
 
 ### Standard Mode (Recommended)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                 Standard Mode Operator                     │
-│                                                             │
-│  ┌─────────────────┐    ┌─────────────────┐                │
-│  │ Script Discovery│    │ Resource        │                │
-│  │ /sources/*/     │───►│ Controllers     │                │
-│  │ mod.nu          │    │ (one per script)│                │
-│  └─────────────────┘    └─────────────────┘                │
-│                                 │                           │
-│                                 ▼                           │
-│              ┌─────────────────────────────────────┐        │
-│              │        Kubernetes API               │        │
-│              │    (ConfigMaps, Secrets, CRDs)      │        │
-│              └─────────────────────────────────────┘        │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph operator["Standard Mode Operator"]
+        discovery["Script Discovery<br/>/sources/*/mod.nu"] --> controllers["Resource Controllers<br/>one per script"]
+        controllers --> api["Kubernetes API<br/>ConfigMaps, Secrets, CRDs"]
+    end
 ```
 
 **Flow**:
@@ -120,38 +103,17 @@ Each script implements three main functions:
 
 ### Manager + Managed Mode
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Manager Mode                            │
-│                                                             │
-│  ┌─────────────────┐    ┌─────────────────┐                │
-│  │   NuOperator    │    │     Manager     │                │
-│  │   CRD Watch     │───►│   Controller    │                │
-│  │                 │    │                 │                │
-│  └─────────────────┘    └─────────────────┘                │
-│                                 │                           │
-│                                 ▼                           │
-│              ┌─────────────────────────────────────┐        │
-│              │        Managed Deployments          │        │
-│              │    (one per NuOperator CR)          │        │
-│              └─────────────────────────────────────┘        │
-└─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph manager["Manager Mode"]
+        crd["NuOperator CRD Watch"] --> controller["Manager Controller"]
+        controller --> deployments["Managed Deployments<br/>one per NuOperator CR"]
+    end
 
-┌─────────────────────────────────────────────────────────────┐
-│                   Managed Mode (Per Instance)              │
-│                                                             │
-│  ┌─────────────────┐    ┌─────────────────┐                │
-│  │ Script Sources  │    │ Resource        │                │
-│  │ (Git repos,     │───►│ Controllers     │                │
-│  │  volumes)       │    │ (per mapping)   │                │
-│  └─────────────────┘    └─────────────────┘                │
-│                                 │                           │
-│                                 ▼                           │
-│              ┌─────────────────────────────────────┐        │
-│              │        Kubernetes API               │        │
-│              │    (mapped resources only)          │        │
-│              └─────────────────────────────────────┘        │
-└─────────────────────────────────────────────────────────────┘
+    subgraph managed["Managed Mode, per instance"]
+        sources["Script Sources<br/>Git repos, volumes"] --> controllers["Resource Controllers<br/>per mapping"]
+        controllers --> api["Kubernetes API<br/>mapped resources only"]
+    end
 ```
 
 **Flow**:
@@ -174,103 +136,68 @@ Each script implements three main functions:
 
 ### 1. Configuration Phase
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Operator      │    │    Nushell      │    │   Script        │
-│   Startup       │───►│   Interpreter   │───►│   mod.nu        │
-│                 │    │                 │    │   config        │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │  Configuration  │
-                       │  YAML Response  │
-                       │  (name, kind,   │
-                       │   selectors)    │
-                       └─────────────────┘
+```mermaid
+flowchart LR
+    startup["Operator Startup"] --> nu["Nushell Interpreter"]
+    nu --> config["mod.nu config"]
+    config --> response["Configuration YAML<br/>name, kind, selectors"]
 ```
 
 ### 2. Reconciliation Phase
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Resource      │    │    Nushell      │    │   Script        │
-│   Change Event  │───►│   Interpreter   │───►│   mod.nu        │
-│   (YAML)        │    │   (--stdin)     │    │   reconcile     │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │  Exit Code      │
-                       │  (0=noop,2=chg) │
-                       │  stdout logged  │
-                       │  stderr logged  │
-                       └─────────────────┘
+```mermaid
+sequenceDiagram
+    participant Event as Resource Change Event
+    participant Nu as Nushell Interpreter (--stdin)
+    participant Script as mod.nu reconcile
+
+    Event->>Nu: resource as YAML on stdin
+    Nu->>Script: reconcile
+    Script-->>Nu: stdout, stderr, exit code
+    Note over Nu: stdout logged at info, stderr at error<br/>0 = noop, 2 = changed
 ```
 
 ### 3. Finalization Phase
 
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Resource      │    │    Nushell      │    │   Script        │
-│   Deletion      │───►│   Interpreter   │───►│   mod.nu        │
-│   Event (YAML)  │    │   (--stdin)     │    │   finalize      │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │  Exit Code 0    │
-                       │  (finalizer     │
-                       │   removed by    │
-                       │   operator)     │
-                       └─────────────────┘
+```mermaid
+sequenceDiagram
+    participant Event as Resource Deletion Event
+    participant Nu as Nushell Interpreter (--stdin)
+    participant Script as mod.nu finalize
+
+    Event->>Nu: resource as YAML on stdin
+    Nu->>Script: finalize
+    Script-->>Nu: exit code 0
+    Note over Nu: the operator removes the finalizer
 ```
 
 ## Resource Flow
 
 ### Standard Mode Resource Flow
 
-```
-1. Resource Created/Updated
-   │
-   ▼
-2. Controller Detects Change
-   │
-   ▼
-3. Execute Script: nu --stdin mod.nu reconcile, resource YAML on stdin
-   │
-   ▼
-4. Log stdout and stderr, then read the exit code
-   ├─ Exit Code 0: No changes — requeue after requeue_after_noop
-   ├─ Exit Code 2: Changes made — requeue after requeue_after_change
-   └─ Any other code: Log error and requeue after 300 s
-   │
-   ▼
-5. The script has applied its own cluster changes
-   │
-   ▼
-6. Schedule Next Reconciliation
+```mermaid
+flowchart TB
+    created["Resource Created or Updated"] --> detected["Controller Detects Change"]
+    detected --> exec["Execute Script: nu --stdin mod.nu reconcile, resource YAML on stdin"]
+    exec --> read["Log stdout and stderr, then read the exit code"]
+    read -->|Exit Code 0| noop["No changes: requeue after requeue_after_noop"]
+    read -->|Exit Code 2| changed["Changes made: requeue after requeue_after_change"]
+    read -->|Any other code| failed["Log error and requeue after 300 s"]
+    noop --> applied["The script has applied its own cluster changes"]
+    changed --> applied
+    applied --> next["Schedule Next Reconciliation"]
+    failed --> next
 ```
 
 ### Manager + Managed Mode Resource Flow
 
-```
-1. NuOperator CRD Created/Updated
-   │
-   ▼
-2. Manager Controller Creates/Updates Deployment
-   │
-   ▼
-3. Managed Instance Starts
-   │
-   ▼
-4. Fetch Scripts from Sources
-   │
-   ▼
-5. Create Controllers per Mapping
-   │
-   ▼
-6. Standard Reconciliation Flow
+```mermaid
+flowchart TB
+    crd["NuOperator CRD Created or Updated"] --> deploy["Manager Controller Creates or Updates Deployment"]
+    deploy --> start["Managed Instance Starts"]
+    start --> fetch["Fetch Scripts from Sources"]
+    fetch --> controllers["Create Controllers per Mapping"]
+    controllers --> reconcile["Standard Reconciliation Flow"]
 ```
 
 ## Data Structures

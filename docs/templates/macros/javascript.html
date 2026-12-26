@@ -1,0 +1,28 @@
+<!-- The theme JS lines below are copied from docs/themes/adidoks/templates/macros/javascript.html; keep them in sync on theme updates. -->
+{% macro javascript() %}
+<script type="text/javascript" src="{{ get_url(path="js/main.js") | safe }}" defer></script>
+{% if config.build_search_index %}
+  <script type="text/javascript" src="{{ get_url(path="plugins/elasticlunr.min.js") | safe }}" defer></script>
+  <script type="text/javascript" src="{{ get_url(path="search_index." ~ lang ~ ".js") | safe }}" defer></script>
+  <script type="text/javascript" src="{{ get_url(path="js/search.js") | safe }}" defer></script>
+{% endif %}
+{% if config.extra.mermaid %}
+<script type="module">
+  const blocks = document.querySelectorAll("pre > code[data-lang='mermaid']");
+
+  if (blocks.length > 0) {
+    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+
+    for (const code of blocks) {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.textContent = code.textContent;
+      code.parentElement.replaceWith(diagram);
+    }
+
+    mermaid.initialize({ startOnLoad: false });
+    await mermaid.run({ querySelector: ".mermaid" });
+  }
+</script>
+{% endif %}
+{% endmacro %}
