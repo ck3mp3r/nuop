@@ -435,22 +435,15 @@
         <p>This document provides a comprehensive overview of the Nushell Operator (nuop) architecture, covering its design principles, component interactions, and operational modes.</p>
 <h2 id="system-overview">System Overview</h2>
 <p>The Nushell Operator enables building Kubernetes controllers using Nushell scripts instead of traditional programming languages. It bridges the gap between Kubernetes APIs and shell scripting by providing a framework for script-based reconciliation.</p>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌────────────────────────────────────────────────┐</span></span>
-<span class="giallo-l"><span>│                Kubernetes Cluster              │</span></span>
-<span class="giallo-l"><span>│                                                │</span></span>
-<span class="giallo-l"><span>│  ┌─────────────────┐    ┌─────────────────┐    │</span></span>
-<span class="giallo-l"><span>│  │   Resources     │    │   nuop          │    │</span></span>
-<span class="giallo-l"><span>│  │  (ConfigMaps,   │◄──►│   Operator      │    │</span></span>
-<span class="giallo-l"><span>│  │   Secrets, etc) │    │   Pod(s)        │    │</span></span>
-<span class="giallo-l"><span>│  └─────────────────┘    └─────────────────┘    │</span></span>
-<span class="giallo-l"><span>│                                 │              │</span></span>
-<span class="giallo-l"><span>│                                 ▼              │</span></span>
-<span class="giallo-l"><span>│                    ┌─────────────────┐         │</span></span>
-<span class="giallo-l"><span>│                    │   Nushell       │         │</span></span>
-<span class="giallo-l"><span>│                    │   Scripts       │         │</span></span>
-<span class="giallo-l"><span>│                    │  (mod.nu files) │         │</span></span>
-<span class="giallo-l"><span>│                    └─────────────────┘         │</span></span>
-<span class="giallo-l"><span>└────────────────────────────────────────────────┘</span></span></code></pre><h2 id="core-components">Core Components</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart TB</span></span>
+<span class="giallo-l"><span>    subgraph cluster[&quot;Kubernetes Cluster&quot;]</span></span>
+<span class="giallo-l"><span>        resources[&quot;Resources&lt;br/&gt;ConfigMaps, Secrets, etc&quot;]</span></span>
+<span class="giallo-l"><span>        operator[&quot;nuop Operator&lt;br/&gt;Pod(s)&quot;]</span></span>
+<span class="giallo-l"><span>        scripts[&quot;Nushell Scripts&lt;br/&gt;mod.nu files&quot;]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>        resources &lt;--&gt; operator</span></span>
+<span class="giallo-l"><span>        operator --&gt; scripts</span></span>
+<span class="giallo-l"><span>    end</span></span></code></pre><h2 id="core-components">Core Components</h2>
 <h3 id="1-operator-runtime">1. Operator Runtime</h3>
 <p>The core Rust application built on kube-rs that provides:</p>
 <ul>
@@ -493,21 +486,11 @@
 </ul>
 <h2 id="operational-modes">Operational Modes</h2>
 <h3 id="standard-mode-recommended">Standard Mode (Recommended)</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
-<span class="giallo-l"><span>│                 Standard Mode Operator                     │</span></span>
-<span class="giallo-l"><span>│                                                             │</span></span>
-<span class="giallo-l"><span>│  ┌─────────────────┐    ┌─────────────────┐                │</span></span>
-<span class="giallo-l"><span>│  │ Script Discovery│    │ Resource        │                │</span></span>
-<span class="giallo-l"><span>│  │ /sources/*/     │───►│ Controllers     │                │</span></span>
-<span class="giallo-l"><span>│  │ mod.nu          │    │ (one per script)│                │</span></span>
-<span class="giallo-l"><span>│  └─────────────────┘    └─────────────────┘                │</span></span>
-<span class="giallo-l"><span>│                                 │                           │</span></span>
-<span class="giallo-l"><span>│                                 ▼                           │</span></span>
-<span class="giallo-l"><span>│              ┌─────────────────────────────────────┐        │</span></span>
-<span class="giallo-l"><span>│              │        Kubernetes API               │        │</span></span>
-<span class="giallo-l"><span>│              │    (ConfigMaps, Secrets, CRDs)      │        │</span></span>
-<span class="giallo-l"><span>│              └─────────────────────────────────────┘        │</span></span>
-<span class="giallo-l"><span>└─────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart TB</span></span>
+<span class="giallo-l"><span>    subgraph operator[&quot;Standard Mode Operator&quot;]</span></span>
+<span class="giallo-l"><span>        discovery[&quot;Script Discovery&lt;br/&gt;/sources/*/mod.nu&quot;] --&gt; controllers[&quot;Resource Controllers&lt;br/&gt;one per script&quot;]</span></span>
+<span class="giallo-l"><span>        controllers --&gt; api[&quot;Kubernetes API&lt;br/&gt;ConfigMaps, Secrets, CRDs&quot;]</span></span>
+<span class="giallo-l"><span>    end</span></span></code></pre>
 <p><strong>Flow</strong>:</p>
 <ol>
 <li>Operator starts and scans <code>/sources</code> directory</li>
@@ -534,37 +517,16 @@
 <li>Faster startup</li>
 </ul>
 <h3 id="manager-managed-mode">Manager + Managed Mode</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
-<span class="giallo-l"><span>│                    Manager Mode                            │</span></span>
-<span class="giallo-l"><span>│                                                             │</span></span>
-<span class="giallo-l"><span>│  ┌─────────────────┐    ┌─────────────────┐                │</span></span>
-<span class="giallo-l"><span>│  │   NuOperator    │    │     Manager     │                │</span></span>
-<span class="giallo-l"><span>│  │   CRD Watch     │───►│   Controller    │                │</span></span>
-<span class="giallo-l"><span>│  │                 │    │                 │                │</span></span>
-<span class="giallo-l"><span>│  └─────────────────┘    └─────────────────┘                │</span></span>
-<span class="giallo-l"><span>│                                 │                           │</span></span>
-<span class="giallo-l"><span>│                                 ▼                           │</span></span>
-<span class="giallo-l"><span>│              ┌─────────────────────────────────────┐        │</span></span>
-<span class="giallo-l"><span>│              │        Managed Deployments          │        │</span></span>
-<span class="giallo-l"><span>│              │    (one per NuOperator CR)          │        │</span></span>
-<span class="giallo-l"><span>│              └─────────────────────────────────────┘        │</span></span>
-<span class="giallo-l"><span>└─────────────────────────────────────────────────────────────┘</span></span>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart TB</span></span>
+<span class="giallo-l"><span>    subgraph manager[&quot;Manager Mode&quot;]</span></span>
+<span class="giallo-l"><span>        crd[&quot;NuOperator CRD Watch&quot;] --&gt; controller[&quot;Manager Controller&quot;]</span></span>
+<span class="giallo-l"><span>        controller --&gt; deployments[&quot;Managed Deployments&lt;br/&gt;one per NuOperator CR&quot;]</span></span>
+<span class="giallo-l"><span>    end</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
-<span class="giallo-l"><span>│                   Managed Mode (Per Instance)              │</span></span>
-<span class="giallo-l"><span>│                                                             │</span></span>
-<span class="giallo-l"><span>│  ┌─────────────────┐    ┌─────────────────┐                │</span></span>
-<span class="giallo-l"><span>│  │ Script Sources  │    │ Resource        │                │</span></span>
-<span class="giallo-l"><span>│  │ (Git repos,     │───►│ Controllers     │                │</span></span>
-<span class="giallo-l"><span>│  │  volumes)       │    │ (per mapping)   │                │</span></span>
-<span class="giallo-l"><span>│  └─────────────────┘    └─────────────────┘                │</span></span>
-<span class="giallo-l"><span>│                                 │                           │</span></span>
-<span class="giallo-l"><span>│                                 ▼                           │</span></span>
-<span class="giallo-l"><span>│              ┌─────────────────────────────────────┐        │</span></span>
-<span class="giallo-l"><span>│              │        Kubernetes API               │        │</span></span>
-<span class="giallo-l"><span>│              │    (mapped resources only)          │        │</span></span>
-<span class="giallo-l"><span>│              └─────────────────────────────────────┘        │</span></span>
-<span class="giallo-l"><span>└─────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<span class="giallo-l"><span>    subgraph managed[&quot;Managed Mode, per instance&quot;]</span></span>
+<span class="giallo-l"><span>        sources[&quot;Script Sources&lt;br/&gt;Git repos, volumes&quot;] --&gt; controllers[&quot;Resource Controllers&lt;br/&gt;per mapping&quot;]</span></span>
+<span class="giallo-l"><span>        controllers --&gt; api[&quot;Kubernetes API&lt;br/&gt;mapped resources only&quot;]</span></span>
+<span class="giallo-l"><span>    end</span></span></code></pre>
 <p><strong>Flow</strong>:</p>
 <ol>
 <li>Manager watches for <code>NuOperator</code> CRDs</li>
@@ -591,81 +553,46 @@
 </ul>
 <h2 id="script-execution-model">Script Execution Model</h2>
 <h3 id="1-configuration-phase">1. Configuration Phase</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>│   Operator      │    │    Nushell      │    │   Script        │</span></span>
-<span class="giallo-l"><span>│   Startup       │───►│   Interpreter   │───►│   mod.nu        │</span></span>
-<span class="giallo-l"><span>│                 │    │                 │    │   config        │</span></span>
-<span class="giallo-l"><span>└─────────────────┘    └─────────────────┘    └─────────────────┘</span></span>
-<span class="giallo-l"><span>                                │</span></span>
-<span class="giallo-l"><span>                                ▼</span></span>
-<span class="giallo-l"><span>                       ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>                       │  Configuration  │</span></span>
-<span class="giallo-l"><span>                       │  YAML Response  │</span></span>
-<span class="giallo-l"><span>                       │  (name, kind,   │</span></span>
-<span class="giallo-l"><span>                       │   selectors)    │</span></span>
-<span class="giallo-l"><span>                       └─────────────────┘</span></span></code></pre><h3 id="2-reconciliation-phase">2. Reconciliation Phase</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>│   Resource      │    │    Nushell      │    │   Script        │</span></span>
-<span class="giallo-l"><span>│   Change Event  │───►│   Interpreter   │───►│   mod.nu        │</span></span>
-<span class="giallo-l"><span>│   (YAML)        │    │   (--stdin)     │    │   reconcile     │</span></span>
-<span class="giallo-l"><span>└─────────────────┘    └─────────────────┘    └─────────────────┘</span></span>
-<span class="giallo-l"><span>                                │</span></span>
-<span class="giallo-l"><span>                                ▼</span></span>
-<span class="giallo-l"><span>                       ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>                       │  Exit Code      │</span></span>
-<span class="giallo-l"><span>                       │  (0=noop,2=chg) │</span></span>
-<span class="giallo-l"><span>                       │  stdout logged  │</span></span>
-<span class="giallo-l"><span>                       │  stderr logged  │</span></span>
-<span class="giallo-l"><span>                       └─────────────────┘</span></span></code></pre><h3 id="3-finalization-phase">3. Finalization Phase</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>│   Resource      │    │    Nushell      │    │   Script        │</span></span>
-<span class="giallo-l"><span>│   Deletion      │───►│   Interpreter   │───►│   mod.nu        │</span></span>
-<span class="giallo-l"><span>│   Event (YAML)  │    │   (--stdin)     │    │   finalize      │</span></span>
-<span class="giallo-l"><span>└─────────────────┘    └─────────────────┘    └─────────────────┘</span></span>
-<span class="giallo-l"><span>                                │</span></span>
-<span class="giallo-l"><span>                                ▼</span></span>
-<span class="giallo-l"><span>                       ┌─────────────────┐</span></span>
-<span class="giallo-l"><span>                       │  Exit Code 0    │</span></span>
-<span class="giallo-l"><span>                       │  (finalizer     │</span></span>
-<span class="giallo-l"><span>                       │   removed by    │</span></span>
-<span class="giallo-l"><span>                       │   operator)     │</span></span>
-<span class="giallo-l"><span>                       └─────────────────┘</span></span></code></pre><h2 id="resource-flow">Resource Flow</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart LR</span></span>
+<span class="giallo-l"><span>    startup[&quot;Operator Startup&quot;] --&gt; nu[&quot;Nushell Interpreter&quot;]</span></span>
+<span class="giallo-l"><span>    nu --&gt; config[&quot;mod.nu config&quot;]</span></span>
+<span class="giallo-l"><span>    config --&gt; response[&quot;Configuration YAML&lt;br/&gt;name, kind, selectors&quot;]</span></span></code></pre><h3 id="2-reconciliation-phase">2. Reconciliation Phase</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>sequenceDiagram</span></span>
+<span class="giallo-l"><span>    participant Event as Resource Change Event</span></span>
+<span class="giallo-l"><span>    participant Nu as Nushell Interpreter (--stdin)</span></span>
+<span class="giallo-l"><span>    participant Script as mod.nu reconcile</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    Event-&gt;&gt;Nu: resource as YAML on stdin</span></span>
+<span class="giallo-l"><span>    Nu-&gt;&gt;Script: reconcile</span></span>
+<span class="giallo-l"><span>    Script--&gt;&gt;Nu: stdout, stderr, exit code</span></span>
+<span class="giallo-l"><span>    Note over Nu: stdout logged at info, stderr at error&lt;br/&gt;0 = noop, 2 = changed</span></span></code></pre><h3 id="3-finalization-phase">3. Finalization Phase</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>sequenceDiagram</span></span>
+<span class="giallo-l"><span>    participant Event as Resource Deletion Event</span></span>
+<span class="giallo-l"><span>    participant Nu as Nushell Interpreter (--stdin)</span></span>
+<span class="giallo-l"><span>    participant Script as mod.nu finalize</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    Event-&gt;&gt;Nu: resource as YAML on stdin</span></span>
+<span class="giallo-l"><span>    Nu-&gt;&gt;Script: finalize</span></span>
+<span class="giallo-l"><span>    Script--&gt;&gt;Nu: exit code 0</span></span>
+<span class="giallo-l"><span>    Note over Nu: the operator removes the finalizer</span></span></code></pre><h2 id="resource-flow">Resource Flow</h2>
 <h3 id="standard-mode-resource-flow">Standard Mode Resource Flow</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>1. Resource Created/Updated</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>2. Controller Detects Change</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>3. Execute Script: nu --stdin mod.nu reconcile, resource YAML on stdin</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>4. Log stdout and stderr, then read the exit code</span></span>
-<span class="giallo-l"><span>   ├─ Exit Code 0: No changes — requeue after requeue_after_noop</span></span>
-<span class="giallo-l"><span>   ├─ Exit Code 2: Changes made — requeue after requeue_after_change</span></span>
-<span class="giallo-l"><span>   └─ Any other code: Log error and requeue after 300 s</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>5. The script has applied its own cluster changes</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>6. Schedule Next Reconciliation</span></span></code></pre><h3 id="manager-managed-mode-resource-flow">Manager + Managed Mode Resource Flow</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>1. NuOperator CRD Created/Updated</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>2. Manager Controller Creates/Updates Deployment</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>3. Managed Instance Starts</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>4. Fetch Scripts from Sources</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>5. Create Controllers per Mapping</span></span>
-<span class="giallo-l"><span>   │</span></span>
-<span class="giallo-l"><span>   ▼</span></span>
-<span class="giallo-l"><span>6. Standard Reconciliation Flow</span></span></code></pre><h2 id="data-structures">Data Structures</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart TB</span></span>
+<span class="giallo-l"><span>    created[&quot;Resource Created or Updated&quot;] --&gt; detected[&quot;Controller Detects Change&quot;]</span></span>
+<span class="giallo-l"><span>    detected --&gt; exec[&quot;Execute Script: nu --stdin mod.nu reconcile, resource YAML on stdin&quot;]</span></span>
+<span class="giallo-l"><span>    exec --&gt; read[&quot;Log stdout and stderr, then read the exit code&quot;]</span></span>
+<span class="giallo-l"><span>    read --&gt;|Exit Code 0| noop[&quot;No changes: requeue after requeue_after_noop&quot;]</span></span>
+<span class="giallo-l"><span>    read --&gt;|Exit Code 2| changed[&quot;Changes made: requeue after requeue_after_change&quot;]</span></span>
+<span class="giallo-l"><span>    read --&gt;|Any other code| failed[&quot;Log error and requeue after 300 s&quot;]</span></span>
+<span class="giallo-l"><span>    noop --&gt; applied[&quot;The script has applied its own cluster changes&quot;]</span></span>
+<span class="giallo-l"><span>    changed --&gt; applied</span></span>
+<span class="giallo-l"><span>    applied --&gt; next[&quot;Schedule Next Reconciliation&quot;]</span></span>
+<span class="giallo-l"><span>    failed --&gt; next</span></span></code></pre><h3 id="manager-managed-mode-resource-flow">Manager + Managed Mode Resource Flow</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="mermaid"><span class="giallo-l"><span>flowchart TB</span></span>
+<span class="giallo-l"><span>    crd[&quot;NuOperator CRD Created or Updated&quot;] --&gt; deploy[&quot;Manager Controller Creates or Updates Deployment&quot;]</span></span>
+<span class="giallo-l"><span>    deploy --&gt; start[&quot;Managed Instance Starts&quot;]</span></span>
+<span class="giallo-l"><span>    start --&gt; fetch[&quot;Fetch Scripts from Sources&quot;]</span></span>
+<span class="giallo-l"><span>    fetch --&gt; controllers[&quot;Create Controllers per Mapping&quot;]</span></span>
+<span class="giallo-l"><span>    controllers --&gt; reconcile[&quot;Standard Reconciliation Flow&quot;]</span></span></code></pre><h2 id="data-structures">Data Structures</h2>
 <h3 id="script-configuration">Script Configuration</h3>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #9399B2;">{</span></span>
 <span class="giallo-l"><span>  name</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;script-name&quot;</span><span>,           </span><span style="color: #9399B2;font-style: italic;"># Unique identifier</span></span>
@@ -939,6 +866,25 @@
   <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
   <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
   <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+
+<script type="module">
+  const blocks = document.querySelectorAll("pre > code[data-lang='mermaid']");
+
+  if (blocks.length > 0) {
+    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+
+    for (const code of blocks) {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.textContent = code.textContent;
+      code.parentElement.replaceWith(diagram);
+    }
+
+    mermaid.initialize({ startOnLoad: false });
+    await mermaid.run({ querySelector: ".mermaid" });
+  }
+</script>
 
   
 </body>
