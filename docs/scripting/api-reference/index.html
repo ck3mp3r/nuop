@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Script API Reference | nuop</title>
+<meta name="description" content="The script protocol: input&#x2F;output, exit codes, the config record, and environment variables.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Scripting",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Api Reference",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#input-output-format">Input&#x2F;Output Format</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#exit-codes">Exit Codes</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#configuration-object">Configuration Object</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#environment-variables">Environment Variables</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#common-patterns">Common Patterns</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#resource-replication">Resource Replication</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#condition-based-processing">Condition-Based Processing</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#error-handling">Error Handling</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#testing-custom-scripts">Testing Custom Scripts</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#unit-testing">Unit Testing</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#integration-testing">Integration Testing</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#local-development">Local Development</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#best-practices">Best Practices</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#script-organization">Script Organization</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#performance">Performance</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#error-handling-1">Error Handling</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#security">Security</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#debugging-scripts">Debugging Scripts</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#common-issues">Common Issues</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#debugging-techniques">Debugging Techniques</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#advanced-topics">Advanced Topics</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#custom-resource-definitions">Custom Resource Definitions</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#multiple-resource-types">Multiple Resource Types</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#operator-composition">Operator Composition</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/#related-documentation">Related Documentation</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Script API Reference</h1>
+        
+        <p>The authoritative reference for the Nushell Operator script protocol: input/output format, exit codes, the configuration object, environment variables, common patterns, best practices, and debugging.</p>
+<h2 id="input-output-format">Input/Output Format</h2>
+<p>Scripts receive the resource as YAML on stdin. Nothing the script writes to stdout is applied:</p>
+<ul>
+<li><strong>Input</strong>: Kubernetes resource as YAML on stdin</li>
+<li><strong>Output</strong>: No output is read back. stdout is logged at info level and stderr at error level. The script changes the cluster itself, for example with <code>kubectl</code></li>
+<li><strong>Logging</strong>: Use <code>print</code> for log messages. Nushell writes <code>print</code> to stdout, so the lines show up in the operator log</li>
+</ul>
+<h2 id="exit-codes">Exit Codes</h2>
+<p>The exit code is the only script result the operator acts on:</p>
+<table><thead><tr><th>Exit Code</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>0</td><td>Success, no changes made — requeue after <code>requeue_after_noop</code> (default 300 s)</td></tr>
+<tr><td>1</td><td>Error occurred — the reconciliation fails and the resource is retried after 300 s</td></tr>
+<tr><td>2</td><td>Success, changes made — requeue after <code>requeue_after_change</code> (default 10 s)</td></tr>
+</tbody></table>
+<p>Any other exit code is treated as an error.</p>
+<h2 id="configuration-object">Configuration Object</h2>
+<p>The <code>config</code> function must return a record with these fields:</p>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>string</td><td>Yes</td><td>Unique name for this operator script</td></tr>
+<tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>Kubernetes resource kind to watch</td></tr>
+<tr><td><code>version</code></td><td>string</td><td>Yes</td><td>API version of the resource</td></tr>
+<tr><td><code>group</code></td><td>string</td><td>No</td><td>API group (for custom resources)</td></tr>
+<tr><td><code>labelSelectors</code></td><td>record</td><td>No</td><td>Label selector to filter resources</td></tr>
+<tr><td><code>fieldSelectors</code></td><td>record</td><td>No</td><td>Field selector to filter resources</td></tr>
+<tr><td><code>finalizer</code></td><td>string</td><td>No</td><td>Finalizer name for cleanup handling</td></tr>
+<tr><td><code>namespace</code></td><td>string</td><td>No</td><td>Parsed but not used — the controller watches all namespaces</td></tr>
+<tr><td><code>requeue_after_change</code></td><td>int</td><td>No</td><td>Requeue interval after changes (default: 10)</td></tr>
+<tr><td><code>requeue_after_noop</code></td><td>int</td><td>No</td><td>Requeue interval when no changes (default: 300)</td></tr>
+</tbody></table>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>The operator adds no environment variables when it runs a script: <code>ProcessExecutor</code> spawns <code>nu</code> with the operator's own environment. A script therefore sees whatever the operator process sees — for example <code>KUBECONFIG</code> in the local dev shell. The operator does not define <code>NAMESPACE</code>.</p>
+<h2 id="common-patterns">Common Patterns</h2>
+<h3 id="resource-replication">Resource Replication</h3>
+<p>Copy resources across namespaces:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main reconcile&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> resource</span><span style="color: #CBA6F7;"> =</span><span> $in</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Get target namespaces from annotation</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> targets</span><span style="color: #CBA6F7;"> =</span><span> ($resource.metadata.annotations.&quot;replicate-to&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                   | default</span><span style="color: #A6E3A1;"> &quot;&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                   | split row</span><span style="color: #A6E3A1;"> &quot;,&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    for</span><span> namespace</span><span style="color: #CBA6F7;"> in</span><span> $targets</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Create replica in target namespace</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        let</span><span> replica</span><span style="color: #CBA6F7;"> =</span><span> ($resource</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                      | upsert</span><span style="color: #A6E3A1;"> metadata.namespace</span><span> $namespace</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                      | upsert</span><span style="color: #A6E3A1;"> metadata.name $&quot;(</span><span>$resource.metadata.name</span><span style="color: #A6E3A1;">)-replica&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                      | reject</span><span style="color: #A6E3A1;"> metadata.resourceVersion</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">                      | reject</span><span style="color: #A6E3A1;"> metadata.uid</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Apply replica (you would use kubectl or Kubernetes API here)</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        print</span><span style="color: #A6E3A1;"> $&quot;Would create replica in (</span><span>$namespace</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    exit</span><span style="color: #FAB387;"> 0</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h3 id="condition-based-processing">Condition-Based Processing</h3>
+<p>Process resources based on specific conditions:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main reconcile&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> resource</span><span style="color: #CBA6F7;"> =</span><span> $in</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Only process resources with specific label</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span> ($resource.metadata.labels.&quot;process-me&quot;</span><span style="color: #A6E3A1;">?</span><span style="color: #CBA6F7;"> | default</span><span style="color: #A6E3A1;"> &quot;false&quot;</span><span>)</span><span style="color: #CBA6F7;"> !=</span><span style="color: #A6E3A1;"> &quot;true&quot;</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 0</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Check if already processed</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span> (</span><span style="color: #A6E3A1;">&quot;processed&quot;</span><span style="color: #CBA6F7;"> in</span><span> ($resource.metadata.annotations</span><span style="color: #CBA6F7;"> | default</span><span style="color: #9399B2;"> {}</span><span>))</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 0</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Do processing...</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> updated</span><span style="color: #CBA6F7;"> =</span><span> ($resource</span><span style="color: #CBA6F7;"> | upsert</span><span style="color: #A6E3A1;"> metadata.annotations.processed &quot;true&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    exit</span><span style="color: #FAB387;"> 2</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h3 id="error-handling">Error Handling</h3>
+<p>Handle errors gracefully:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main reconcile&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> resource</span><span style="color: #CBA6F7;"> =</span><span> $in</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    try</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Risky operation</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        let</span><span> result</span><span style="color: #CBA6F7;"> =</span><span> (</span><span style="color: #F9E2AF;font-style: italic;">some_external_command</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Success - update resource</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        let</span><span> updated</span><span style="color: #CBA6F7;"> =</span><span> ($resource</span><span style="color: #CBA6F7;"> | upsert</span><span style="color: #A6E3A1;"> status.result</span><span> $result)</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 2</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span><span style="color: #F9E2AF;font-style: italic;"> catch</span><span style="color: #9399B2;"> {</span><span> |</span><span style="color: #EBA0AC;font-style: italic;">err</span><span>|</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Log error</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        print</span><span style="color: #A6E3A1;"> $&quot;Error processing resource: (</span><span>$err.msg</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">        # Update resource with error status</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        let</span><span> updated</span><span style="color: #CBA6F7;"> =</span><span> ($resource</span><span style="color: #CBA6F7;"> | upsert</span><span style="color: #A6E3A1;"> status.error</span><span> $err.msg)</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 2</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h2 id="testing-custom-scripts">Testing Custom Scripts</h2>
+<h3 id="unit-testing">Unit Testing</h3>
+<p>Test individual functions:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test configuration returns valid format</span></span>
+<span class="giallo-l"><span>config_result</span><span style="color: #94E2D5;">=</span><span style="color: #9399B2;">$(</span><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;{}&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> docs/examples/my-operator/scripts/mod.nu config</span><span style="color: #9399B2;">)</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span> $config_result</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> jq</span><span style="color: #A6E3A1;"> &#39;.name&#39;</span><span style="color: #9399B2;font-style: italic;">  # Should return script name</span></span></code></pre><h3 id="integration-testing">Integration Testing</h3>
+<p>Test with real Kubernetes resources:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Create test resource</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f -</span><span style="color: #94E2D5;"> &lt;&lt;</span><span style="color: #A6E3A1;">EOF</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">apiVersion: v1</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">kind: ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">metadata:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  name: test-configmap</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  labels:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">    app.kubernetes.io/managed-by: my-operator</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">data:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  test: value</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">EOF</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Get resource and test script</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> get configmap test-configmap -o yaml</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin docs/examples/my-operator/scripts/mod.nu reconcile</span></span></code></pre><h3 id="local-development">Local Development</h3>
+<p>Use the operator's built-in testing capabilities:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run operator in standard mode with your scripts</span></span>
+<span class="giallo-l"><span>NUOP_SOURCES_PATH</span><span style="color: #94E2D5;">=</span><span>$PWD</span><span style="color: #A6E3A1;">/docs/examples</span><span style="color: #89B4FA;font-style: italic;"> op-run-standard</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Apply test resources and observe logs</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f test-resources.yaml</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># app.kubernetes.io/name=nuop selects the standard-mode example Deployments only;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># chart Deployments are labelled app=&lt;name&gt;-&lt;mode&gt;, manager-managed ones app=&lt;name&gt;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> logs -l app.kubernetes.io/name=nuop -f</span></span></code></pre><h2 id="best-practices">Best Practices</h2>
+<h3 id="script-organization">Script Organization</h3>
+<ul>
+<li><strong>Keep scripts focused</strong>: One responsibility per script</li>
+<li><strong>Use helper functions</strong>: Break complex logic into smaller functions</li>
+<li><strong>Document behavior</strong>: Include README.md explaining what the script does</li>
+<li><strong>Version your scripts</strong>: Use git tags or version annotations</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li><strong>Minimize external calls</strong>: Cache data when possible</li>
+<li><strong>Use efficient selectors</strong>: Narrow label/field selectors to reduce events</li>
+<li><strong>Handle large resources</strong>: Be mindful of memory usage with large resources</li>
+</ul>
+<h3 id="error-handling-1">Error Handling</h3>
+<ul>
+<li><strong>Always handle errors</strong>: Use try/catch for external operations</li>
+<li><strong>Provide meaningful logs</strong>: Include context in error messages</li>
+<li><strong>Update resource status</strong>: Reflect errors in resource status fields</li>
+<li><strong>Use appropriate exit codes</strong>: Return correct codes for operator behavior</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li><strong>Validate inputs</strong>: Check resource structure before processing</li>
+<li><strong>Limit permissions</strong>: Use minimal RBAC permissions</li>
+<li><strong>Handle secrets carefully</strong>: Don't log secret data</li>
+<li><strong>Sanitize outputs</strong>: Ensure output doesn't contain sensitive data</li>
+</ul>
+<h2 id="debugging-scripts">Debugging Scripts</h2>
+<h3 id="common-issues">Common Issues</h3>
+<ol>
+<li><strong>Script not found</strong>: Check directory structure and mod.nu exists</li>
+<li><strong>Wrong exit codes</strong>: Use 0, 1, or 2 only; any other code fails the reconciliation</li>
+<li><strong>Infinite loops</strong>: Check requeue logic and exit conditions</li>
+</ol>
+<h3 id="debugging-techniques">Debugging Techniques</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test script directly with a YAML resource on stdin</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;apiVersion: v1</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">kind: ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">metadata:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  name: test&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin docs/examples/my-operator/scripts/mod.nu reconcile</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Check script syntax</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">nu</span><span style="color: #A6E3A1;"> --ide-check</span><span style="color: #FAB387;"> 100</span><span style="color: #A6E3A1;"> docs/examples/my-operator/scripts/mod.nu</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run with verbose logging</span></span>
+<span class="giallo-l"><span>LOG_LEVEL</span><span style="color: #94E2D5;">=</span><span style="color: #A6E3A1;">debug</span><span style="color: #89B4FA;font-style: italic;"> op-run-standard</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Examine operator logs (standard-mode examples; chart Deployments use app=&lt;name&gt;-&lt;mode&gt;, manager-managed app=&lt;name&gt;)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> logs -l app.kubernetes.io/name=nuop --tail=100 -f</span></span></code></pre><h2 id="advanced-topics">Advanced Topics</h2>
+<h3 id="custom-resource-definitions">Custom Resource Definitions</h3>
+<p>Scripts can work with custom resources:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main config&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    {</span></span>
+<span class="giallo-l"><span>        name</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;my-crd-operator&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        kind</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;MyCustomResource&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        version</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;v1&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        group</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;example.com&quot;</span><span style="color: #9399B2;font-style: italic;">  # Specify group for CRDs</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h3 id="multiple-resource-types">Multiple Resource Types</h3>
+<p>Create separate scripts for different resource types and deploy them together in the same operator image.</p>
+<h3 id="operator-composition">Operator Composition</h3>
+<p>Combine multiple related scripts in a single operator deployment for coordinated resource management.</p>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Examples</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/">Deployment Overview</a></li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+              
+              <a href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;deployment&#x2F;crd-auto-installation&#x2F;">
+                <div class="card my-1">
+                  <div class="card-body py-2">
+                    &larr; Automatic CRD Installation
+                  </div>
+                </div>
+              </a>
+            
+            
+            
+          
+        
+      
+        
+        
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+          
+          
+          
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>

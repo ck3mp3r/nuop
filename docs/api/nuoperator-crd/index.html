@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>NuOperator CRD Reference | nuop</title>
+<meta name="description" content="Every field of the NuOperator custom resource definition, with examples.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Api",
+            "item": "https://ck3mp3r.github.io/nuop/docs/api/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Nuoperator Crd",
+            "item": "https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#overview">Overview</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#resource-structure">Resource Structure</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#specification-fields">Specification Fields</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#spec-image-string-optional">spec.image (string, optional)</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#spec-serviceaccountname-string-optional">spec.serviceAccountName (string, optional)</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#spec-sources-array-required">spec.sources (array, required)</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#spec-mappings-array-required">spec.mappings (array, required)</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#spec-env-array-optional">spec.env (array, optional)</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#complete-example">Complete Example</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#status-field">Status Field</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#validation-and-constraints">Validation and Constraints</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#required-fields">Required Fields</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#field-validation">Field Validation</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#resource-limits">Resource Limits</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#best-practices">Best Practices</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#security">Security</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#performance">Performance</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#maintainability">Maintainability</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/#related-documentation">Related Documentation</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>NuOperator CRD Reference</h1>
+        
+        <p>The <code>NuOperator</code> Custom Resource Definition (CRD) is used in Manager + Managed mode to define script-based Kubernetes operators. This reference covers all fields and their usage.</p>
+<h2 id="overview">Overview</h2>
+<p>The NuOperator CRD allows you to declaratively define Kubernetes operators that:</p>
+<ul>
+<li>Fetch Nushell scripts from various sources (Git repositories, container images)</li>
+<li>Map scripts to specific Kubernetes resources based on selectors</li>
+<li>Inject environment variables and configuration</li>
+<li>Run in isolated deployments managed by the nuop manager</li>
+</ul>
+<h2 id="resource-structure">Resource Structure</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kemper.buzz/v1alpha1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> NuOperator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> example-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # Operator configuration</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ghcr.io/ck3mp3r/nuop:latest</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-operator</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # Script sources</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # Resource mappings</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  mappings</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # Environment variables</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  env</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> []</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">status</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> {}</span></span></code></pre><h2 id="specification-fields">Specification Fields</h2>
+<h3 id="spec-image-string-optional"><code>spec.image</code> (string, optional)</h3>
+<p>Container image for the managed operator deployment.</p>
+<p><strong>Default</strong>: Uses the same image as the manager
+<strong>Example</strong>: <code>ghcr.io/ck3mp3r/nuop:latest</code></p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ghcr.io/ck3mp3r/nuop:latest</span></span></code></pre><h3 id="spec-serviceaccountname-string-optional"><code>spec.serviceAccountName</code> (string, optional)</h3>
+<p>Service account for the managed operator pod. Must have appropriate RBAC permissions for the resources being managed.</p>
+<p><strong>Default</strong>: <code>default</code>
+<strong>Example</strong>: <code>nuop-operator</code></p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-operator</span></span></code></pre><h3 id="spec-sources-array-required"><code>spec.sources</code> (array, required)</h3>
+<p>Defines where to fetch operator content from. Each source represents a location containing either operator scripts or CRD manifests.</p>
+<h4 id="source-object">Source Object</h4>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>location</code></td><td>string</td><td>Yes</td><td>URL or path to fetch content from</td></tr>
+<tr><td><code>path</code></td><td>string</td><td>Yes</td><td>Operator identity; content is fetched to `/sources/<path>/&lt;scripts</td></tr>
+<tr><td><code>source_type</code></td><td>string</td><td>No</td><td><code>scripts</code> (default) or <code>crds</code></td></tr>
+<tr><td><code>credentials</code></td><td>object</td><td>No</td><td>Authentication credentials</td></tr>
+</tbody></table>
+<h4 id="source-type-string-optional"><code>source_type</code> (string, optional)</h4>
+<p>Selects what the source provides and where <code>init-sources</code> fetches it:</p>
+<table><thead><tr><th>Value</th><th>Destination</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>scripts</code></td><td><code>/sources/&lt;path&gt;/scripts/</code></td><td>Nushell operator scripts (<code>mod.nu</code>). Default when omitted.</td></tr>
+<tr><td><code>crds</code></td><td><code>/sources/&lt;path&gt;/crds/</code></td><td>CRD manifests, auto-installed by <code>install-crds</code> before the operator starts.</td></tr>
+</tbody></table>
+<p>Sources that share the same <code>path</code> merge into the same operator directory. A common pattern is one <code>scripts</code> source and one <code>crds</code> source with the same <code>path</code> — the scripts come from the Nushell operator's repo and the CRDs come from the original operator's repo.</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Nushell operator scripts — required</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/myorg/nushell-kafka-mimic.git?ref=main&amp;dir=operators/kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      source_type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # CRDs from the original operator&#39;s repo — optional</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/strimzi/strimzi-kafka-operator.git?ref=main&amp;dir=install/cluster-operator/src/main/resources</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      source_type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> crds</span></span></code></pre>
+<p>Both entries use <code>path: kafka</code>, so the scripts land in <code>/sources/kafka/scripts/</code> and the CRDs in <code>/sources/kafka/crds/</code>.</p>
+<h4 id="supported-location-formats">Supported Location Formats</h4>
+<ul>
+<li><strong>Git repositories</strong>: <code>https://github.com/user/repo.git?ref=main&amp;dir=scripts</code></li>
+<li><strong>Local paths</strong>: <code>/path/to/scripts</code> (when volume mounted)</li>
+<li><strong>Query parameters</strong>:
+<ul>
+<li><code>ref</code>: Git branch, tag, or commit (default: <code>main</code>)</li>
+<li><code>dir</code>: Subdirectory within repository (default: root)</li>
+</ul>
+</li>
+</ul>
+<h4 id="credentials">Credentials</h4>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>username</code></td><td>SecretKeySelector</td><td>Reference to secret containing username</td></tr>
+<tr><td><code>password</code></td><td>SecretKeySelector</td><td>Reference to secret containing password</td></tr>
+<tr><td><code>token</code></td><td>SecretKeySelector</td><td>Reference to secret containing token</td></tr>
+</tbody></table>
+<p><strong>Examples</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Public Git repository</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/your-org/operator-scripts.git?ref=v1.0.0&amp;dir=operators</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts/public</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Private repository with authentication</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/company/internal-operators.git</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts/private</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      credentials</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        username</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> git-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> username</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        password</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> git-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> token</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Local volume mount</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> /opt/scripts</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts/local</span></span></code></pre><h3 id="spec-mappings-array-required"><code>spec.mappings</code> (array, required)</h3>
+<p>Defines which Kubernetes resources should trigger which scripts. Each mapping connects a resource type to a specific script.</p>
+<h4 id="mapping-object">Mapping Object</h4>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>string</td><td>No</td><td>Name of the script to execute (default: "")</td></tr>
+<tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>Kubernetes resource kind</td></tr>
+<tr><td><code>version</code></td><td>string</td><td>Yes</td><td>API version of the resource</td></tr>
+<tr><td><code>group</code></td><td>string</td><td>No</td><td>API group (for custom resources, default: "")</td></tr>
+<tr><td><code>labelSelectors</code></td><td>object</td><td>No</td><td>Label-based resource filtering</td></tr>
+<tr><td><code>fieldSelectors</code></td><td>object</td><td>No</td><td>Field-based resource filtering</td></tr>
+<tr><td><code>requeue_after_noop</code></td><td>integer</td><td>No</td><td>Requeue interval when no changes</td></tr>
+<tr><td><code>requeue_after_change</code></td><td>integer</td><td>No</td><td>Requeue interval after changes made</td></tr>
+</tbody></table>
+<h4 id="selector-examples">Selector Examples</h4>
+<p><strong>Label Selector</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">labelSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  app.kubernetes.io/replicate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;yes&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  environment</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> production</span></span></code></pre>
+<p><strong>Field Selector</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">fieldSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  metadata.namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;monitoring&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  spec.type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;ClusterIP&quot;</span></span></code></pre>
+<p><strong>Complete Mapping Example</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  mappings</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Replicate ConfigMaps across namespaces</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> config-replicator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      labelSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        app.kubernetes.io/replicate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;yes&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      requeue_after_noop</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 300</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Manage custom resources</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> backup-controller</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Backup</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      group</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> backup.example.com</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      fieldSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        spec.schedule</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;0 2 * * *&quot;</span></span></code></pre><h3 id="spec-env-array-optional"><code>spec.env</code> (array, optional)</h3>
+<p>Environment variables injected into the managed operator deployment. Supports static values and references to ConfigMaps, Secrets, and pod fields.</p>
+<h4 id="environment-variable-object">Environment Variable Object</h4>
+<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>string</td><td>Yes</td><td>Environment variable name</td></tr>
+<tr><td><code>value</code></td><td>string</td><td>No</td><td>Static value</td></tr>
+<tr><td><code>valueFrom</code></td><td>object</td><td>No</td><td>Dynamic value source</td></tr>
+</tbody></table>
+<h4 id="value-sources">Value Sources</h4>
+<p><strong>ConfigMap Reference</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> LOG_LEVEL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      configMapKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> operator-config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> log-level</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        optional</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> true</span></span></code></pre>
+<p><strong>Secret Reference</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> API_TOKEN</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      secretKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> api-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> token</span></span></code></pre>
+<p><strong>Field Reference</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> POD_NAMESPACE</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      fieldRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        fieldPath</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> metadata.namespace</span></span></code></pre>
+<p><strong>Resource Reference</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> MEMORY_LIMIT</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      resourceFieldRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        resource</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> limits.memory</span></span></code></pre>
+<p><strong>Complete Environment Example</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Static configuration</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> LOG_LEVEL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      value</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> debug</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # From ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> REQUEUE_INTERVAL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        configMapKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> operator-config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> requeue-seconds</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # From Secret</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> GITHUB_TOKEN</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        secretKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> git-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> token</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Pod metadata</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> OPERATOR_NAMESPACE</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        fieldRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          fieldPath</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> metadata.namespace</span></span></code></pre><h2 id="complete-example">Complete Example</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kemper.buzz/v1alpha1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> NuOperator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> multi-resource-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> operators</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ghcr.io/ck3mp3r/nuop:latest</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-operator</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/company/k8s-operators.git?ref=v2.1.0&amp;dir=scripts</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts/core</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      credentials</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        username</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> git-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> username</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        password</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> git-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> token</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> /opt/custom-scripts</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts/local</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  mappings</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # ConfigMap replication</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> config-replicator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      labelSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        replicate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;true&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      requeue_after_noop</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 600</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Secret management</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> secret-rotator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Secret</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      labelSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        rotate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;enabled&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      requeue_after_noop</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 3600</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Custom resource handling</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> backup-controller</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> DatabaseBackup</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1alpha1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      group</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> database.company.com</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      fieldSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        spec.enabled</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;true&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> LOG_LEVEL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      value</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> info</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> SLACK_WEBHOOK</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        secretKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> notification-config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> slack-webhook</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> BACKUP_BUCKET</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        configMapKeyRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> backup-config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> s3-bucket</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> OPERATOR_NAMESPACE</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      valueFrom</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        fieldRef</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          fieldPath</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> metadata.namespace</span></span></code></pre><h2 id="status-field">Status Field</h2>
+<p>The <code>status</code> field is managed by the operator and reflects the current state of the managed deployment. While the specific status schema is extensible, it typically includes:</p>
+<ul>
+<li>Deployment status and readiness</li>
+<li>Error conditions and messages</li>
+<li>Last reconciliation timestamps</li>
+<li>Active script and source information</li>
+</ul>
+<h2 id="validation-and-constraints">Validation and Constraints</h2>
+<h3 id="required-fields">Required Fields</h3>
+<ul>
+<li><code>spec.sources</code>: At least one source must be defined</li>
+<li><code>spec.mappings</code>: At least one mapping must be defined</li>
+<li>Each mapping must specify <code>kind</code> and <code>version</code>. <code>name</code> is optional (defaults to empty string).</li>
+<li>Each source must have <code>location</code> and <code>path</code>.</li>
+</ul>
+<h3 id="field-validation">Field Validation</h3>
+<ul>
+<li>Selector maps use string keys and values only</li>
+<li>Environment variable names must be valid C identifiers</li>
+</ul>
+<h3 id="resource-limits">Resource Limits</h3>
+<ul>
+<li>No explicit limits on number of sources, mappings, or environment variables</li>
+<li>Practical limits depend on Kubernetes etcd storage and operator performance</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="security">Security</h3>
+<ul>
+<li>Use Secrets for sensitive environment variables</li>
+<li>Limit ServiceAccount permissions to required resources only</li>
+<li>Use specific image tags rather than <code>latest</code></li>
+<li>Consider network policies for Git access</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li>Use specific selectors to minimize watched resources</li>
+<li>Set appropriate requeue intervals based on reconciliation needs</li>
+<li>Avoid overly broad label selectors</li>
+<li>Monitor operator resource usage</li>
+</ul>
+<h3 id="maintainability">Maintainability</h3>
+<ul>
+<li>Use descriptive names for sources and scripts</li>
+<li>Document custom selectors and their purpose</li>
+<li>Version your script sources with Git tags</li>
+<li>Group related mappings in the same NuOperator</li>
+</ul>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><strong><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Guide</a></strong> - How to write operator scripts</li>
+<li><strong><a href="https://ck3mp3r.github.io/nuop/docs/examples/">Examples</a></strong> - Complete NuOperator configurations</li>
+<li><strong><a href="https://ck3mp3r.github.io/nuop/docs/deployment/">Deployment Guide</a></strong> - Production deployment practices</li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+              
+              <a href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;development&#x2F;contributing&#x2F;">
+                <div class="card my-1">
+                  <div class="card-body py-2">
+                    &larr; Contributing
+                  </div>
+                </div>
+              </a>
+            
+            
+            
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>

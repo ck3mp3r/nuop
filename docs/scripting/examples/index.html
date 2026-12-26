@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Script Examples | nuop</title>
+<meta name="description" content="Working operator scripts you can copy: config-replicator, secret-cloner, cockroachdb-dev.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Scripting",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Examples",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/examples/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#config-replicator-docs-examples-config-replicator">Config Replicator (docs&#x2F;examples&#x2F;config-replicator&#x2F;)</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#required-labels">Required Labels</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#optional-annotations">Optional Annotations</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#behavior">Behavior</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#example-usage">Example Usage</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#secret-cloner-docs-examples-secret-cloner">Secret Cloner (docs&#x2F;examples&#x2F;secret-cloner&#x2F;)</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#required-labels-1">Required Labels</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#optional-annotations-1">Optional Annotations</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#behavior-1">Behavior</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#example-usage-1">Example Usage</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#cockroachdb-dev-operator-docs-examples-cockroachdb-dev">CockroachDB Dev Operator (docs&#x2F;examples&#x2F;cockroachdb-dev&#x2F;)</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#watched-resource">Watched Resource</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#created-resources">Created Resources</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#spec-fields">Spec Fields</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#example-usage-2">Example Usage</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#finalizers">Finalizers</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#limitations">Limitations</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#common-features">Common Features</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#replica-identification">Replica Identification</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#finalizers-1">Finalizers</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#requeue-behavior">Requeue Behavior</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/#related-documentation">Related Documentation</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Script Examples</h1>
+        
+        <p>See the <a rel="external" href="https://github.com/ck3mp3r/nuop/tree/main/docs/examples">docs/examples</a> directory for complete working examples:</p>
+<ul>
+<li><strong>config-replicator</strong>: Replicates ConfigMaps across namespaces</li>
+<li><strong>secret-cloner</strong>: Replicates Secrets with targeting controls</li>
+<li><strong>cockroachdb-dev</strong>: Reconciles <code>CrdbCluster</code> resources for local development</li>
+</ul>
+<p>These examples demonstrate real-world patterns and can serve as templates for your own operators.</p>
+<h2 id="config-replicator-docs-examples-config-replicator">Config Replicator (<code>docs/examples/config-replicator/</code>)</h2>
+<p>The Config Replicator automatically replicates ConfigMaps across namespaces based on labels and annotations.</p>
+<h3 id="required-labels">Required Labels</h3>
+<ul>
+<li><code>app.kubernetes.io/replicate: "yes"</code> - Marks the ConfigMap for replication</li>
+</ul>
+<h3 id="optional-annotations">Optional Annotations</h3>
+<ul>
+<li><code>app.kubernetes.io/target-namespaces: "namespace1,namespace2,namespace3"</code> - Comma-separated list of target namespaces</li>
+<li><code>app.kubernetes.io/target-method: "include|exclude"</code> - Whether to include or exclude the specified namespaces (default: <code>include</code>)</li>
+</ul>
+<h3 id="behavior">Behavior</h3>
+<ul>
+<li><strong>Default</strong>: If no target namespaces are specified, replicates to all namespaces except the source</li>
+<li><strong>Include Mode</strong>: Replicates only to the specified namespaces in <code>target-namespaces</code></li>
+<li><strong>Exclude Mode</strong>: Replicates to all namespaces except those specified in <code>target-namespaces</code></li>
+<li><strong>Automatic Cleanup</strong>: When the source ConfigMap is deleted, all replicas are automatically removed</li>
+<li><strong>Change Detection</strong>: Only updates replicas when the source ConfigMap data or relevant labels change</li>
+</ul>
+<h3 id="example-usage">Example Usage</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> app-config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  labels</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/replicate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;yes&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  annotations</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/target-namespaces</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;production,staging&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/target-method</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;include&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">data</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  config.yaml</span><span style="color: #94E2D5;">:</span><span style="color: #CBA6F7;"> |</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">    app:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">      environment: production</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">      debug: false</span></span></code></pre>
+<p>This ConfigMap will be replicated to the <code>production</code> and <code>staging</code> namespaces only.</p>
+<h2 id="secret-cloner-docs-examples-secret-cloner">Secret Cloner (<code>docs/examples/secret-cloner/</code>)</h2>
+<p>The Secret Cloner automatically replicates Secrets across namespaces with the same targeting system as the Config Replicator.</p>
+<h3 id="required-labels-1">Required Labels</h3>
+<ul>
+<li><code>app.kubernetes.io/replicate: "yes"</code> - Marks the Secret for replication</li>
+</ul>
+<h3 id="optional-annotations-1">Optional Annotations</h3>
+<ul>
+<li><code>app.kubernetes.io/target-namespaces: "namespace1,namespace2,namespace3"</code> - Comma-separated list of target namespaces</li>
+<li><code>app.kubernetes.io/target-method: "include|exclude"</code> - Whether to include or exclude the specified namespaces (default: <code>include</code>)</li>
+</ul>
+<h3 id="behavior-1">Behavior</h3>
+<ul>
+<li><strong>Default</strong>: If no target namespaces are specified, replicates to all namespaces except the source</li>
+<li><strong>Include Mode</strong>: Replicates only to the specified namespaces in <code>target-namespaces</code></li>
+<li><strong>Exclude Mode</strong>: Replicates to all namespaces except those specified in <code>target-namespaces</code></li>
+<li><strong>Automatic Cleanup</strong>: When the source Secret is deleted, all replicas are automatically removed</li>
+<li><strong>Change Detection</strong>: Only updates replicas when the source Secret data, type, or relevant labels change</li>
+<li><strong>Security</strong>: Maintains original Secret type and data encoding</li>
+</ul>
+<h3 id="example-usage-1">Example Usage</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Secret</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> database-credentials</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  labels</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/replicate</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;yes&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  annotations</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/target-namespaces</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;kube-system,monitoring&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/target-method</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;exclude&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Opaque</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">data</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  username</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> YWRtaW4=</span><span style="color: #9399B2;font-style: italic;">  # base64 encoded</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  password</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> MWYyZDFlMmU2N2Rm</span><span style="color: #9399B2;font-style: italic;">  # base64 encoded</span></span></code></pre>
+<p>This Secret will be replicated to all namespaces except <code>kube-system</code> and <code>monitoring</code>.</p>
+<h2 id="cockroachdb-dev-operator-docs-examples-cockroachdb-dev">CockroachDB Dev Operator (<code>docs/examples/cockroachdb-dev/</code>)</h2>
+<p>The CockroachDB Dev Operator reconciles <code>CrdbCluster</code> resources for local development. It is a lightweight alternative to the <a rel="external" href="https://github.com/cockroachdb/helm-charts">CockroachDB operator</a>, deployed via Helm charts from the <code>cockroachdb/helm-charts</code> repository, and produces the same external interface, so Helm charts work the same in development and production.</p>
+<h3 id="watched-resource">Watched Resource</h3>
+<ul>
+<li><code>CrdbCluster</code> (<code>crdb.cockroachlabs.com/v1beta1</code>)</li>
+</ul>
+<h3 id="created-resources">Created Resources</h3>
+<ul>
+<li>StatefulSet <code>&lt;metadata.name&gt;</code> - one pod per node in <code>spec.regions</code>, container <code>db</code></li>
+<li>Discovery Service <code>&lt;metadata.name&gt;</code> - headless, for pod-to-pod DNS</li>
+<li>Public Service <code>&lt;metadata.name&gt;-public</code> - <code>ClusterIP</code>, for clients</li>
+<li>Secret <code>&lt;metadata.name&gt;-client</code> - connection details: <code>host</code>, <code>port</code>, <code>database</code>, <code>user</code>, <code>sslmode</code>, <code>uri</code></li>
+</ul>
+<h3 id="spec-fields">Spec Fields</h3>
+<ul>
+<li><code>spec.template.spec.image</code> - CockroachDB container image (default <code>cockroachdb/cockroach:v23.1.11</code>)</li>
+<li><code>spec.regions[].nodes</code> - number of pods (default 3, sum of all regions)</li>
+<li><code>spec.template.spec.grpcPort</code>, <code>spec.template.spec.httpPort</code>, <code>spec.template.spec.sqlPort</code> - service and container ports</li>
+<li><code>spec.template.spec.dataStore.volumeClaimTemplate.spec</code> - <code>volumeClaimTemplates</code> for the <code>datadir</code> volume (default <code>emptyDir</code>)</li>
+<li><code>spec.template.spec.startFlags.upsert</code>, <code>spec.template.spec.resourceRequirements</code>, <code>spec.template.metadata.labels</code></li>
+</ul>
+<h3 id="example-usage-2">Example Usage</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> crdb.cockroachlabs.com/v1beta1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> CrdbCluster</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> crdb-dev</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  tlsEnabled</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> false</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  regions</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> code</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> local</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      nodes</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 3</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  template</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> cockroachdb/cockroach:v23.1.11</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      dataStore</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        volumeClaimTemplate</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          metadata</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> {}</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">            accessModes</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">ReadWriteOnce</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">            resources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">              requests</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">                storage</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> 1Gi</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">            volumeMode</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Filesystem</span></span></code></pre><h3 id="finalizers">Finalizers</h3>
+<ul>
+<li><code>github.com/ck3mp3r-nuop-crdb-dev-finalizer</code></li>
+</ul>
+<p>Finalization deletes the StatefulSet, both Services, and the client Secret. It does not delete PVCs, so data survives a cluster deletion.</p>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Insecure mode only. TLS and certificates are not supported.</li>
+<li>Fixed <code>--cache</code> and <code>--max-sql-memory</code> of 256MiB.</li>
+<li>No topology, ingress, node selectors, tolerations, or affinity.</li>
+</ul>
+<h2 id="common-features">Common Features</h2>
+<h3 id="replica-identification">Replica Identification</h3>
+<p>Both operators add management labels to replicated resources:</p>
+<ul>
+<li><code>app.kubernetes.io/managed-by: "github.com-ck3mp3r-nuop-[operator-name]"</code></li>
+<li><code>app.kubernetes.io/replicated-by: "github.com-ck3mp3r-nuop-[operator-name]"</code></li>
+</ul>
+<p>These labels help identify which resources are managed by the operators and prevent infinite replication loops.</p>
+<h3 id="finalizers-1">Finalizers</h3>
+<p>Both scripts use finalizers to ensure proper cleanup when source resources are deleted:</p>
+<ul>
+<li>Config Replicator: <code>github.com/ck3mp3r-nuop-cfg-repktr-finalizer</code></li>
+<li>Secret Cloner: <code>github.com/ck3mp3r-nuop-sec-clnr-finalizer</code></li>
+</ul>
+<h3 id="requeue-behavior">Requeue Behavior</h3>
+<p>Both operators are configured to requeue after 60 seconds when no changes are detected, ensuring periodic reconciliation to catch any drift.</p>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+<li><a rel="external" href="https://github.com/ck3mp3r/nuop/tree/main/docs/examples">docs/examples/</a></li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+              
+              <a href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;deployment&#x2F;crd-auto-installation&#x2F;">
+                <div class="card my-1">
+                  <div class="card-body py-2">
+                    &larr; Automatic CRD Installation
+                  </div>
+                </div>
+              </a>
+            
+            
+            
+          
+        
+      
+        
+        
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+          
+          
+          
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>

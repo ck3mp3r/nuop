@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Script Development Tutorial | nuop</title>
+<meta name="description" content="Write your first operator script: mod.nu, config, reconcile, and finalize.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Scripting",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Tutorial",
+            "item": "https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#overview">Overview</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#script-structure">Script Structure</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#directory-layout">Directory Layout</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#required-functions">Required Functions</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#writing-your-first-script">Writing Your First Script</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#1-create-script-directory">1. Create Script Directory</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#2-implement-mod-nu">2. Implement mod.nu</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#3-test-your-script">3. Test Your Script</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/#next-steps">Next Steps</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Script Development Tutorial</h1>
+        
+        <p>This guide covers how to create custom Nushell operator scripts for the Nushell Operator (nuop).</p>
+<h2 id="overview">Overview</h2>
+<p>Nushell Operator scripts are organized as directories containing a <code>mod.nu</code> entry point file. Each script implements a Kubernetes controller that watches specific resources and executes reconciliation logic written in Nushell.</p>
+<h2 id="script-structure">Script Structure</h2>
+<h3 id="directory-layout">Directory Layout</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>your-operator-script/</span></span>
+<span class="giallo-l"><span>├── mod.nu              # Main entry point (required)</span></span>
+<span class="giallo-l"><span>├── helpers.nu          # Helper functions (optional)</span></span>
+<span class="giallo-l"><span>├── config.nu           # Configuration utilities (optional)</span></span>
+<span class="giallo-l"><span>└── README.md           # Documentation (recommended)</span></span></code></pre><h3 id="required-functions">Required Functions</h3>
+<p>Every operator script must implement three main functions in <code>mod.nu</code>:</p>
+<ol>
+<li><strong><code>main config</code></strong>: Returns operator configuration and metadata</li>
+<li><strong><code>main reconcile</code></strong>: Handles resource create/update events</li>
+<li><strong><code>main finalize</code></strong>: Handles resource deletion events</li>
+</ol>
+<h2 id="writing-your-first-script">Writing Your First Script</h2>
+<h3 id="1-create-script-directory">1. Create Script Directory</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">mkdir</span><span style="color: #A6E3A1;"> -p docs/examples/my-operator/scripts</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">cd</span><span style="color: #A6E3A1;"> docs/examples/my-operator</span></span></code></pre><h3 id="2-implement-mod-nu">2. Implement mod.nu</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="nushell"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># docs/examples/my-operator/scripts/mod.nu</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Configuration function - defines operator behavior</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main config&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    {</span></span>
+<span class="giallo-l"><span>        name</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;my-operator&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        group</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;&quot;</span><span>,                  </span><span style="color: #9399B2;font-style: italic;"># API group (empty for core resources)</span></span>
+<span class="giallo-l"><span>        version</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;v1&quot;</span><span>,              </span><span style="color: #9399B2;font-style: italic;"># API version of the resource</span></span>
+<span class="giallo-l"><span>        kind</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;ConfigMap&quot;</span><span>,          </span><span style="color: #9399B2;font-style: italic;"># Kubernetes resource kind to watch</span></span>
+<span class="giallo-l"><span>        labelSelectors</span><span style="color: #CBA6F7;">:</span><span style="color: #9399B2;"> {</span><span style="color: #9399B2;font-style: italic;">           # Optional: filter resources by labels</span></span>
+<span class="giallo-l"><span>            &quot;app.kubernetes.io/managed-by&quot;</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;my-operator&quot;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">        }</span><span>,</span></span>
+<span class="giallo-l"><span>        fieldSelectors</span><span style="color: #CBA6F7;">:</span><span style="color: #9399B2;"> {}</span><span>,         </span><span style="color: #9399B2;font-style: italic;"># Optional: filter resources by fields</span></span>
+<span class="giallo-l"><span>        finalizer</span><span style="color: #CBA6F7;">:</span><span style="color: #A6E3A1;"> &quot;my-operator.example.com/finalizer&quot;</span><span>,</span></span>
+<span class="giallo-l"><span>        namespace</span><span style="color: #CBA6F7;">:</span><span style="color: #F38BA8;"> null</span><span>,            </span><span style="color: #9399B2;font-style: italic;"># Parsed but not used; the controller watches all namespaces</span></span>
+<span class="giallo-l"><span>        requeue_after_change</span><span style="color: #CBA6F7;">:</span><span style="color: #FAB387;"> 10</span><span>,   </span><span style="color: #9399B2;font-style: italic;"># Requeue interval after changes (seconds)</span></span>
+<span class="giallo-l"><span>        requeue_after_noop</span><span style="color: #CBA6F7;">:</span><span style="color: #FAB387;"> 300</span><span style="color: #9399B2;font-style: italic;">     # Requeue interval when no changes (seconds)</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span><span style="color: #CBA6F7;"> | to yaml</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Reconcile function - handles create/update events</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main reconcile&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> resource</span><span style="color: #CBA6F7;"> =</span><span> ($in</span><span style="color: #CBA6F7;"> | from yaml</span><span>)</span><span style="color: #9399B2;font-style: italic;">  # Parse YAML input from Kubernetes</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    print</span><span style="color: #A6E3A1;"> $&quot;Processing (</span><span>$resource.metadata.name</span><span style="color: #A6E3A1;">) in (</span><span>$resource.metadata.namespace</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Your reconciliation logic here</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Use kubectl commands to make changes</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Return exit codes:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # 0 = no changes made</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # 2 = changes made</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Example: Add a label using kubectl</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> result</span><span style="color: #CBA6F7;"> =</span><span> (</span><span style="color: #F9E2AF;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> label configmap</span><span> $resource.metadata.name</span><span style="color: #A6E3A1;"> processed=true</span><span style="color: #CBA6F7;"> -</span><span style="color: #EBA0AC;font-style: italic;">n</span><span> $resource.metadata.namespace</span><span style="color: #CBA6F7;"> | complete</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span> $result.exit_code</span><span style="color: #CBA6F7;"> ==</span><span style="color: #FAB387;"> 0</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        print</span><span style="color: #A6E3A1;"> &quot;✅ Added processed label&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 2</span><span style="color: #9399B2;font-style: italic;">  # Indicate changes were made</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span><span style="color: #CBA6F7;"> else</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        print</span><span style="color: #A6E3A1;"> &quot;❌ Failed to update resource&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        exit</span><span style="color: #FAB387;"> 0</span><span style="color: #9399B2;font-style: italic;">  # No changes made</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Finalize function - handles resource deletion</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #F9E2AF;font-style: italic;"> &quot;main finalize&quot;</span><span style="color: #EBA0AC;font-style: italic;"> []</span><span style="color: #9399B2;"> {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    let</span><span> resource</span><span style="color: #CBA6F7;"> =</span><span> ($in</span><span style="color: #CBA6F7;"> | from yaml</span><span>)</span><span style="color: #9399B2;font-style: italic;">  # Parse YAML input from Kubernetes</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    print</span><span style="color: #A6E3A1;"> $&quot;Finalizing (</span><span>$resource.metadata.name</span><span style="color: #A6E3A1;">) in (</span><span>$resource.metadata.namespace</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Cleanup logic here - remove any managed resources</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # The operator will automatically remove finalizers</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Example: Delete related configmaps</span></span>
+<span class="giallo-l"><span style="color: #F9E2AF;font-style: italic;">    kubectl</span><span style="color: #A6E3A1;"> delete configmap</span><span style="color: #CBA6F7;"> -</span><span style="color: #EBA0AC;font-style: italic;">l</span><span style="color: #A6E3A1;"> managed-by=$resource.metadata.name</span><span style="color: #CBA6F7;"> -</span><span style="color: #EBA0AC;font-style: italic;">n</span><span> $resource.metadata.namespace</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    print</span><span style="color: #A6E3A1;"> &quot;✅ Cleanup completed&quot;</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    exit</span><span style="color: #FAB387;"> 0</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h3 id="3-test-your-script">3. Test Your Script</h3>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test configuration</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;{}&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> docs/examples/my-operator/scripts/mod.nu config</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test reconcile with sample resource (YAML format)</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;apiVersion: v1</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">kind: ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">metadata:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  name: test-cm</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  namespace: default</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  labels:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">    app.kubernetes.io/managed-by: my-operator</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">data:</span></span>
+<span class="giallo-l"><span style="color: #A6E3A1;">  key: value&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin docs/examples/my-operator/scripts/mod.nu reconcile</span></span></code></pre><h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a> — the config/reconcile/finalize protocol, field table, exit codes, environment variables, patterns, and debugging</li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Examples</a> — complete working scripts you can copy</li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+              
+              <a href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;deployment&#x2F;crd-auto-installation&#x2F;">
+                <div class="card my-1">
+                  <div class="card-body py-2">
+                    &larr; Automatic CRD Installation
+                  </div>
+                </div>
+              </a>
+            
+            
+            
+          
+        
+      
+        
+        
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+          
+          
+          
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>

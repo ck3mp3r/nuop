@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Testing | nuop</title>
+<meta name="description" content="Test organization, nextest profiles, and the mock and script-execution test patterns.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Development",
+            "item": "https://ck3mp3r.github.io/nuop/docs/development/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Testing",
+            "item": "https://ck3mp3r.github.io/nuop/docs/development/testing/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#test-organization">Test Organization</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#running-tests">Running Tests</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#test-categories">Test Categories</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#mock-kubernetes-api">Mock Kubernetes API</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#script-execution-tests">Script-Execution Tests</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#script-testing">Script Testing</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#unit-testing-script-functions">Unit Testing Script Functions</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#creating-test-data">Creating Test Data</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#script-validation">Script Validation</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#testing-deployment-modes">Testing Deployment Modes</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#integration-testing-with-kubernetes">Integration Testing with Kubernetes</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#testing-best-practices">Testing Best Practices</a></li>
+  							
+  									<ul>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#1-test-script-logic-separately">1. Test Script Logic Separately</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#2-use-representative-test-data">2. Use Representative Test Data</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#3-validate-exit-codes">3. Validate Exit Codes</a></li>
+  											
+  											<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#4-test-error-conditions">4. Test Error Conditions</a></li>
+  											
+  									</ul>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#external-testing-resources">External Testing Resources</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/development/testing/#related-documentation">Related Documentation</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Testing</h1>
+        
+        <p>This guide covers the test organization and testing strategies for the Nushell Operator.</p>
+<h2 id="test-organization">Test Organization</h2>
+<p>Rust tests live under <code>operator/test/</code>, mirroring the <code>src/</code> module hierarchy:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>operator/test/nuop/</span></span>
+<span class="giallo-l"><span>├── manager/</span></span>
+<span class="giallo-l"><span>│   └── resources/          # Resource generation tests</span></span>
+<span class="giallo-l"><span>└── reconciler/</span></span>
+<span class="giallo-l"><span>    ├── controller/         # Reconcile, error handling, scenarios</span></span>
+<span class="giallo-l"><span>    ├── managed/            # Managed-mode tests</span></span>
+<span class="giallo-l"><span>    └── standard/           # Standard-mode tests</span></span></code></pre>
+<p>Test files are declared from their production module with <code>#[cfg(test)]</code> and a <code>#[path]</code> attribute. No test file may exceed 500 lines; split large files into topical subfiles under a subdirectory of the same name.</p>
+<h2 id="running-tests">Running Tests</h2>
+<p><code>cargo-nextest</code> is the test runner. Profiles live in <code>operator/.config/nextest.toml</code>.</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run all tests (default profile)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">op-tests</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run all tests with the CI profile (JUnit XML output)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">op-tests-ci</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run specific test modules</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> nextest run --manifest-path operator/Cargo.toml config</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> nextest run --manifest-path operator/Cargo.toml reconciler</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> nextest run --manifest-path operator/Cargo.toml manager</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run tests matching a pattern</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cargo</span><span style="color: #A6E3A1;"> nextest run --manifest-path operator/Cargo.toml test_reconcile</span></span></code></pre>
+<p><code>nix flake check</code> runs the same checks through the flake: <code>nextest</code> runs the full unit suite with Nushell on <code>PATH</code>, so script-execution tests run; <code>clippy</code> runs <code>cargo clippy --locked --all-targets -- -D warnings</code>; <code>fmt</code> runs <code>cargo fmt -- --check</code>. Run one check alone with <code>nix build .#checks.&lt;system&gt;.nextest</code>.</p>
+<h2 id="test-categories">Test Categories</h2>
+<ul>
+<li><strong>Unit tests</strong>: Test individual functions and modules</li>
+<li><strong>Controller tests</strong>: Test full reconciliation loops with a mock Kubernetes API</li>
+<li><strong>Script-execution tests</strong>: Run real Nushell scripts through the reconciler</li>
+</ul>
+<h3 id="mock-kubernetes-api">Mock Kubernetes API</h3>
+<p>Controller tests use <code>tower_test::mock</code> to stand in for the Kubernetes API server. A test builds a mock service, spawns a task that answers the expected requests, and asserts the resulting <code>Action</code>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="rust"><span class="giallo-l"><span style="color: #CBA6F7;">let</span><span style="color: #9399B2;"> (</span><span>mock_service</span><span style="color: #9399B2;">,</span><span style="color: #CBA6F7;"> mut</span><span> handle</span><span style="color: #9399B2;">)</span><span style="color: #94E2D5;"> =</span><span style="color: #F9E2AF;"> mock</span><span style="color: #94E2D5;">::</span><span style="color: #89B4FA;font-style: italic;">pair</span><span style="color: #94E2D5;">::</span><span style="color: #89DCEB;">&lt;</span><span style="color: #F9E2AF;font-style: italic;">Request</span><span style="color: #89DCEB;">&lt;</span><span style="color: #F9E2AF;font-style: italic;">Body</span><span style="color: #89DCEB;">&gt;</span><span style="color: #9399B2;">,</span><span style="color: #F9E2AF;font-style: italic;"> Response</span><span style="color: #89DCEB;">&lt;</span><span style="color: #F9E2AF;font-style: italic;">Body</span><span style="color: #89DCEB;">&gt;&gt;</span><span style="color: #9399B2;">();</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">let</span><span> client</span><span style="color: #94E2D5;"> =</span><span style="color: #F9E2AF;font-style: italic;"> Client</span><span style="color: #94E2D5;">::</span><span style="color: #89B4FA;font-style: italic;">new</span><span style="color: #9399B2;">(</span><span>mock_service</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;default&quot;</span><span style="color: #9399B2;">);</span></span></code></pre><h3 id="script-execution-tests">Script-Execution Tests</h3>
+<p>Tests that run real Nushell scripts are skipped when the <code>nu</code> binary is not on <code>PATH</code>. Guard them with the <code>should_skip_script_tests()</code> helper:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="rust"><span class="giallo-l"><span style="color: #F9E2AF;font-style: italic;">#</span><span style="color: #9399B2;">[</span><span style="color: #F9E2AF;font-style: italic;">tokio</span><span style="color: #94E2D5;">::</span><span style="color: #F9E2AF;font-style: italic;">test</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">async fn</span><span style="color: #89B4FA;font-style: italic;"> test_reconcile_active_no_changes</span><span style="color: #9399B2;">() {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span style="color: #89B4FA;font-style: italic;"> should_skip_script_tests</span><span style="color: #9399B2;">() {</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">        return</span><span style="color: #9399B2;">;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    // ...</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">}</span></span></code></pre><h2 id="script-testing">Script Testing</h2>
+<h3 id="unit-testing-script-functions">Unit Testing Script Functions</h3>
+<p>Test each script function independently to ensure they behave correctly:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test configuration function</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;{}&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> docs/examples/my-operator/scripts/mod.nu config</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test reconcile with sample data (the operator passes --stdin)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cat</span><span style="color: #A6E3A1;"> test-data/configmap.yaml</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin docs/examples/my-operator/scripts/mod.nu reconcile</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test finalize with deletion scenario</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cat</span><span style="color: #A6E3A1;"> test-data/deleting-configmap.yaml</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin docs/examples/my-operator/scripts/mod.nu finalize</span></span></code></pre><h3 id="creating-test-data">Creating Test Data</h3>
+<p>Create YAML test files for your script testing:</p>
+<p><strong>test-data/configmap.yaml</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> test-configmap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  labels</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    app.kubernetes.io/managed-by</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> my-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">data</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> value</span></span></code></pre>
+<p><strong>test-data/deleting-configmap.yaml</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> test-configmap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  finalizers</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #A6E3A1;"> my-operator.example.com/finalizer</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  deletionTimestamp</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;2024-01-01T00:00:00Z&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">data</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  key</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> value</span></span></code></pre><h3 id="script-validation">Script Validation</h3>
+<p>Validate your script configuration meets requirements:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #F5C2E7;font-style: italic;">#!/usr/bin/env nu</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test script configuration</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #A6E3A1;"> test_config</span><span> [script_path:</span><span style="color: #A6E3A1;"> string] {</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    print</span><span style="color: #A6E3A1;"> $&quot;Testing config for (</span><span>$script_path</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    let</span><span style="color: #A6E3A1;"> result =</span><span> (echo</span><span style="color: #A6E3A1;"> &#39;{}&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> $&quot;(</span><span>$script_path</span><span style="color: #A6E3A1;">)/mod.nu&quot; config</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> from</span><span style="color: #A6E3A1;"> yaml</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Validate required fields</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span style="color: #9399B2;"> (</span><span>$result.name </span><span style="color: #94E2D5;">|</span><span style="color: #89B4FA;font-style: italic;"> is-empty</span><span style="color: #9399B2;">) {</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">        error</span><span style="color: #A6E3A1;"> make {msg: &quot;Missing required field: name&quot;}</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span style="color: #9399B2;"> (</span><span>$result.kind </span><span style="color: #94E2D5;">|</span><span style="color: #89B4FA;font-style: italic;"> is-empty</span><span style="color: #9399B2;">) {</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">        error</span><span style="color: #A6E3A1;"> make {msg: &quot;Missing required field: kind&quot;}</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span style="color: #9399B2;"> (</span><span>$result.version </span><span style="color: #94E2D5;">|</span><span style="color: #89B4FA;font-style: italic;"> is-empty</span><span style="color: #9399B2;">) {</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">        error</span><span style="color: #A6E3A1;"> make {msg: &quot;Missing required field: version&quot;}</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    print</span><span style="color: #A6E3A1;"> &quot;✅ Config test passed&quot;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test reconcile function behavior</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">def</span><span style="color: #A6E3A1;"> test_reconcile</span><span> [script_path:</span><span style="color: #A6E3A1;"> string, test_data: string] {</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    print</span><span style="color: #A6E3A1;"> $&quot;Testing reconcile for (</span><span>$script_path</span><span style="color: #A6E3A1;">)&quot;</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    let</span><span style="color: #A6E3A1;"> result =</span><span> (cat $test_data</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin $&quot;(</span><span>$script_path</span><span style="color: #A6E3A1;">)/mod.nu&quot; reconcile</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> complete</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Check exit code (0 or 2 are valid)</span></span>
+<span class="giallo-l"><span style="color: #CBA6F7;">    if</span><span> $result.exit_code not-in </span><span style="color: #9399B2;">[</span><span>0, 2</span><span style="color: #9399B2;">] {</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">        error</span><span style="color: #A6E3A1;"> make {msg: $&quot;Invalid exit code: (</span><span>$result</span><span style="color: #A6E3A1;">.exit_code)&quot;}</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">    print</span><span style="color: #A6E3A1;"> &quot;✅ Reconcile test passed&quot;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h2 id="testing-deployment-modes">Testing Deployment Modes</h2>
+<p><strong>Standard Mode Testing</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run operator in standard mode locally</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">op-run-standard</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test with sample resources</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f test-data/configmap.yaml</span></span></code></pre>
+<p><strong>Manager Mode Testing</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run manager mode locally</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">op-run-manager</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Apply NuOperator resource</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f docs/examples/templates/minimal.yaml</span></span></code></pre>
+<p><strong>Managed Mode Testing</strong>:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Run managed mode locally (requires mappings)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">op-run-managed</span></span></code></pre><h2 id="integration-testing-with-kubernetes">Integration Testing with Kubernetes</h2>
+<p>Test your scripts against a real Kubernetes cluster:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Create test namespace</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> create namespace nuop-test</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Apply test resources</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f test-resources.yaml -n nuop-test</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Monitor operator logs</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># app.kubernetes.io/name=nuop selects the standard-mode example Deployments only;</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># chart Deployments are labelled app=&lt;name&gt;-&lt;mode&gt;, manager-managed ones app=&lt;name&gt;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> logs -l app.kubernetes.io/name=nuop -f</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Verify results</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> get all -n nuop-test</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Cleanup</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> delete namespace nuop-test --ignore-not-found</span></span></code></pre><h2 id="testing-best-practices">Testing Best Practices</h2>
+<h3 id="1-test-script-logic-separately">1. Test Script Logic Separately</h3>
+<p>Test your script functions independently before running them in the operator:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Test each function individually</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;{}&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> scripts/my-operator/mod.nu config</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;test resource yaml&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin scripts/my-operator/mod.nu reconcile</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &#39;deleting resource yaml&#39;</span><span style="color: #94E2D5;"> |</span><span style="color: #89B4FA;font-style: italic;"> nu</span><span style="color: #A6E3A1;"> --stdin scripts/my-operator/mod.nu finalize</span></span></code></pre><h3 id="2-use-representative-test-data">2. Use Representative Test Data</h3>
+<p>Create test data that represents real scenarios your operator will encounter.</p>
+<h3 id="3-validate-exit-codes">3. Validate Exit Codes</h3>
+<p>Ensure your scripts return correct exit codes:</p>
+<ul>
+<li><code>0</code> - No changes made</li>
+<li><code>2</code> - Changes made, resource should be requeued</li>
+</ul>
+<h3 id="4-test-error-conditions">4. Test Error Conditions</h3>
+<p>Test how your scripts handle malformed input, missing resources, and edge cases.</p>
+<h2 id="external-testing-resources">External Testing Resources</h2>
+<p>For general Kubernetes testing strategies and broader testing approaches, see:</p>
+<ul>
+<li><a rel="external" href="https://kubernetes.io/blog/2019/03/22/kubernetes-end-to-end-testing-for-everyone/">Kubernetes Testing Best Practices</a></li>
+<li><a rel="external" href="https://sdk.operatorframework.io/docs/building-operators/golang/testing/">Testing Kubernetes Operators</a></li>
+<li><a rel="external" href="https://www.nushell.sh/book/testing.html">Nushell Testing Documentation</a></li>
+</ul>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/development/">Development Guide</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+            
+            
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+          
+          
+          <a class="ms-auto" href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;api&#x2F;nuoperator-crd&#x2F;">
+            <div class="card my-1">
+              <div class="card-body py-2">
+                NuOperator CRD Reference &rarr;
+              </div>
+            </div>
+          </a>
+          
+          
+          
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>

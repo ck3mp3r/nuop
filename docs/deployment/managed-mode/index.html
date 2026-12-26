@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ck3mp3r.github.io/nuop/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="stylesheet" href="https://ck3mp3r.github.io/nuop/main.css">
+
+
+
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Manager + Managed Mode | nuop</title>
+<meta name="description" content="Deploy a manager that dynamically provisions operators from NuOperator custom resources.">
+<link rel="canonical" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ck3mp3r.github.io/nuop/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "Docs",
+            "item": "https://ck3mp3r.github.io/nuop/docs/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "Deployment",
+            "item": "https://ck3mp3r.github.io/nuop/docs/deployment/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "Managed Mode",
+            "item": "https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ck3mp3r.github.io/nuop/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ck3mp3r.github.io/nuop/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ck3mp3r.github.io/nuop/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ck3mp3r.github.io/nuop/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="docs single">
+  
+  
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ck3mp3r.github.io/nuop/">nuop</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ck3mp3r/nuop"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item docs active">
+							<a class="nav-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Docs</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search docs..."
+						aria-label="Search docs..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row flex-xl-nowrap">
+	  
+<div class="col-lg-5 col-xl-4 docs-sidebar">
+	<nav class="docs-links" aria-label="Main navigation">
+			
+			
+			
+			
+					
+					
+					
+							<h3>Getting Started</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/">Quick Start</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/">Architecture</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Deployment</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+							                           
+									<li><a class="docs-link active" href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/">Manager + Managed Mode</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>Scripting</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Tutorial</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/">Script API Reference</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/scripting/examples/">Script Examples</a></li>
+							
+					</ul>
+					
+					
+					
+					
+					
+					
+					
+							<h3>Development</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/testing/">Testing</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/coverage/">Code Coverage</a></li>
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/development/contributing/">Contributing</a></li>
+							
+					</ul>
+					
+					
+					
+					
+							<h3>API Reference</h3>
+							<ul class="list-unstyled">
+							                           
+									<li><a class="docs-link" href="https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/">NuOperator CRD Reference</a></li>
+							
+					</ul>
+					
+					
+			
+	</nav>
+</div>
+
+	  
+  
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+  	<div class="page-links">
+  			<h3>On this page</h3>
+  			<nav id="TableOfContents">
+  					<ul>
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#1-deploy-manager">1. Deploy Manager</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#2-install-crds">2. Install CRDs</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#3-create-nuoperator-resources">3. Create NuOperator Resources</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#sourcing-crds-from-a-git-repository">Sourcing CRDs from a Git Repository</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#startup-sequence">Startup Sequence</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#managed-rbac">Managed RBAC</a></li>
+  							
+  							
+  							<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/#related-documentation">Related Documentation</a></li>
+  							
+  							
+  					</ul>
+  			</nav>
+  	</div>
+  </nav>
+  
+
+      <main class="docs-content col-lg-11 col-xl-9">
+        <h1>Manager + Managed Mode</h1>
+        
+        <p>Deploy a manager that dynamically provisions operators based on <code>NuOperator</code> custom resources. Use this mode for platform teams, multi-tenant clusters, and runtime script updates.</p>
+<h2 id="1-deploy-manager">1. Deploy Manager</h2>
+<p>Deploy the nuop manager:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># manager.yaml</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> apps/v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Deployment</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-manager</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-system</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  replicas</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  selector</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    matchLabels</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      app.kubernetes.io/name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-manager</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  template</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      labels</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        app.kubernetes.io/name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-manager</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> nuop-manager</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      containers</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">      -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> manager</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ghcr.io/ck3mp3r/nuop:latest</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">        -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> NUOP_MODE</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          value</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> manager</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">        -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> LOG_LEVEL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">          value</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> info</span></span></code></pre><h2 id="2-install-crds">2. Install CRDs</h2>
+<p>Apply the NuOperator Custom Resource Definition:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># Apply CRDs from the repository</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">kubectl</span><span style="color: #A6E3A1;"> apply -f operator/chart/crds/nuop.yaml</span></span></code></pre><h2 id="3-create-nuoperator-resources">3. Create NuOperator Resources</h2>
+<p>Define operators using NuOperator custom resources:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># example-operator.yaml</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kemper.buzz/v1alpha1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> NuOperator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> example-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> default</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> example-operator-sa</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/your-org/operator-scripts.git?ref=main</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  mappings</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> configmap-controller</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      group</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> &quot;&quot;</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ConfigMap</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      labelSelectors</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">        app.kubernetes.io/managed-by</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> example-operator</span></span></code></pre><h2 id="sourcing-crds-from-a-git-repository">Sourcing CRDs from a Git Repository</h2>
+<p>In Manager/Managed mode there is no Dockerfile to bake CRDs into. Instead, declare a second source with <code>source_type: crds</code> on the <code>NuOperator</code> CR. The manager's init container fetches it into <code>/sources/&lt;path&gt;/crds/</code>, and <code>install-crds</code> installs it before the operator starts.</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kemper.buzz/v1alpha1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> NuOperator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> lightweight-kafka-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  namespace</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> operators</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">spec</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  image</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ghcr.io/ck3mp3r/nuop:latest</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  serviceAccountName</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka-mimic-operator</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  sources</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # Nushell operator scripts (the lightweight mimic) — required</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/myorg/nushell-kafka-mimic.git?ref=main&amp;dir=operators/kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      source_type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> scripts</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">    # CRDs from the original operator&#39;s repo — optional</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> location</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> https://github.com/strimzi/strimzi-kafka-operator.git?ref=main&amp;dir=install/cluster-operator/src/main/resources</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      path</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      source_type</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> crds</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  mappings</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka-controller</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> Kafka</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      version</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> v1beta2</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      group</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> kafka.strimzi.io</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      requeue_after_noop</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 300</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      requeue_after_change</span><span style="color: #94E2D5;">:</span><span style="color: #FAB387;"> 30</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  env</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">    -</span><span style="color: #89B4FA;"> name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> LOG_LEVEL</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">      value</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> info</span></span></code></pre>
+<p>Both sources share <code>path: kafka</code>, so the scripts land in <code>/sources/kafka/scripts/</code> and the CRDs in <code>/sources/kafka/crds/</code>. The <code>source_type</code> field defaults to <code>scripts</code> when omitted.</p>
+<p>The managed instance's ServiceAccount (named by <code>spec.serviceAccountName</code>) must carry the CRD permissions shown below.</p>
+<h2 id="startup-sequence">Startup Sequence</h2>
+<p>In Manager/Managed mode, CRDs are fetched from a source:</p>
+<ol>
+<li><strong>Init container starts</strong> with <code>NUOP_MODE=init</code></li>
+<li><strong><code>init-sources</code> fetches</strong> each <code>spec.sources</code> entry into <code>/sources/&lt;path&gt;/scripts/</code> or <code>/sources/&lt;path&gt;/crds/</code>, according to its <code>source_type</code></li>
+<li><strong><code>install-crds</code> runs</strong> in the init container if any CRDs were fetched</li>
+<li><strong>Main container starts</strong> the operator, which loads scripts from <code>/sources/</code></li>
+</ol>
+<h2 id="managed-rbac">Managed RBAC</h2>
+<p>The managed instance's ServiceAccount needs CRD permissions when it installs CRDs from a <code>source_type: crds</code> source:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="yaml"><span class="giallo-l"><span style="color: #89B4FA;">apiVersion</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> rbac.authorization.k8s.io/v1</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">kind</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> ClusterRole</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">metadata</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">  name</span><span style="color: #94E2D5;">:</span><span style="color: #A6E3A1;"> my-operator</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">rules</span><span style="color: #94E2D5;">:</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # CRD management (required for auto-installation)</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> apiGroups</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;apiextensions.k8s.io&quot;</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    resources</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;customresourcedefinitions&quot;</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    verbs</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;get&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;list&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;create&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;update&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;patch&quot;</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;">  # Your custom resource management</span></span>
+<span class="giallo-l"><span style="color: #9399B2;">  -</span><span style="color: #89B4FA;"> apiGroups</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;example.com&quot;</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    resources</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;mycustomresources&quot;</span><span style="color: #9399B2;">]</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;">    verbs</span><span style="color: #94E2D5;">:</span><span style="color: #9399B2;"> [</span><span style="color: #A6E3A1;">&quot;get&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;list&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;watch&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;create&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;update&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;patch&quot;</span><span style="color: #9399B2;">,</span><span style="color: #A6E3A1;"> &quot;delete&quot;</span><span style="color: #9399B2;">]</span></span></code></pre>
+<p>The Helm chart gates the CRD rule behind <code>rbac.crdAutoInstall</code> (default <code>false</code>).</p>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/">Deployment Overview</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/">Standard Mode</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/">Automatic CRD Installation</a></li>
+<li><a href="https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/">Script Development Guide</a></li>
+</ul>
+
+        
+        
+<div class="docs-navigation d-flex justify-content-between">
+  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+        
+      
+        
+        
+          
+            
+              
+              <a href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;getting-started&#x2F;architecture&#x2F;">
+                <div class="card my-1">
+                  <div class="card-body py-2">
+                    &larr; Architecture
+                  </div>
+                </div>
+              </a>
+            
+            
+            
+          
+        
+      
+    
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+          
+          
+          <a class="ms-auto" href="https:&#x2F;&#x2F;ck3mp3r.github.io&#x2F;nuop&#x2F;docs&#x2F;scripting&#x2F;tutorial&#x2F;">
+            <div class="card my-1">
+              <div class="card-body py-2">
+                Script Development Tutorial &rarr;
+              </div>
+            </div>
+          </a>
+          
+          
+          
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+      
+      
+        
+      
+    
+  
+</div>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item"> </li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/plugins/elasticlunr.min.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/search_index.en.js" defer></script>
+  <script type="text/javascript" src="https://ck3mp3r.github.io/nuop/js/search.js" defer></script>
+
+  
+</body>
+</html>
