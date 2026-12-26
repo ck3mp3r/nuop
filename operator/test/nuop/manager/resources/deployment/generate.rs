@@ -73,7 +73,7 @@ fn test_generate_deployment_with_sources_and_mappings() {
     );
 
     // Verify spec
-    let spec = deployment.spec.unwrap();
+    let spec = deployment.spec;
     assert_eq!(spec.replicas.unwrap(), 1);
     assert_eq!(spec.selector.match_labels.unwrap()["app"], meta.name);
 
@@ -154,7 +154,7 @@ fn test_generate_deployment_without_sources_and_mappings() {
     );
 
     // Verify no init containers when sources are empty
-    let pod_spec = deployment.spec.unwrap().template.spec.unwrap();
+    let pod_spec = deployment.spec.template.spec.unwrap();
     assert!(pod_spec.init_containers.is_none());
 
     // Verify main container still has NUOP_MODE env var

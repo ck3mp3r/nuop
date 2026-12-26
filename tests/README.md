@@ -316,6 +316,6 @@ You can use this test as a template for your own operators:
 
 ## Related Documentation
 
-- [CRD Auto-Installation Guide](../docs/deployment/crd-auto-installation.md)
-- [Script Development Guide](../docs/scripting/README.md)
-- [Deployment Guide](../docs/deployment/README.md)
+- [CRD Auto-Installation Guide](../docs/content/docs/deployment/crd-auto-installation.md)
+- [Script Development Guide](../docs/content/docs/scripting/tutorial.md)
+- [Deployment Guide](../docs/content/docs/deployment/_index.md)

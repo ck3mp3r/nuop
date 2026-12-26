@@ -1,6 +1,15 @@
-# Script Examples
++++
+title = "Script Examples"
+description = "Working operator scripts you can copy: config-replicator, secret-cloner, cockroachdb-dev."
+weight = 3
+draft = false
+template = "docs/page.html"
 
-See the [docs/examples](../examples/) directory for complete working examples:
+[extra]
+toc = true
++++
+
+See the [docs/examples](https://github.com/ck3mp3r/nuop/tree/main/docs/examples) directory for complete working examples:
 
 - **config-replicator**: Replicates ConfigMaps across namespaces
 - **secret-cloner**: Replicates Secrets with targeting controls
@@ -167,6 +176,6 @@ Both operators are configured to requeue after 60 seconds when no changes are de
 
 ## Related Documentation
 
-- [Script Development Tutorial](README.md)
-- [Script API Reference](api-reference.md)
-- [docs/examples/](../examples/)
+- [Script Development Tutorial](@/docs/scripting/tutorial.md)
+- [Script API Reference](@/docs/scripting/api-reference.md)
+- [docs/examples/](https://github.com/ck3mp3r/nuop/tree/main/docs/examples)

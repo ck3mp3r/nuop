@@ -1,4 +1,13 @@
-# Code Coverage
++++
+title = "Code Coverage"
+description = "Measure coverage with cargo-llvm-cov, read the report, and integrate it with CI."
+weight = 2
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 Code coverage is measured with [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov), which wraps rustc's native LLVM source-based instrumentation (`-C instrument-coverage`). It runs on stable Rust, needs no separate coverage binary, and reports line, region, and function coverage.
 
@@ -172,7 +181,13 @@ cargo llvm-cov --manifest-path operator/Cargo.toml --html --output-dir coverage/
 
 ## CI integration
 
-No CI workflow exists yet. When one is added, the LCOV path is the one to use:
+`.github/workflows/test.yaml` runs the unit suite on push:
+
+```sh
+nix develop .#ci --command op-tests -- --include-ignored
+```
+
+No coverage job runs in CI yet. When one is added, the LCOV path is the one to use:
 
 ```sh
 cargo llvm-cov --manifest-path operator/Cargo.toml --lcov --output-path lcov.info --fail-under-lines 80
@@ -180,7 +195,7 @@ cargo llvm-cov --manifest-path operator/Cargo.toml --lcov --output-path lcov.inf
 
 Upload `lcov.info` to Codecov or Coveralls. `--codecov` emits Codecov's custom JSON format instead, which carries region coverage that the LCOV path drops.
 
-The test job runs `cargo nextest run --profile ci --manifest-path operator/Cargo.toml`, which writes `junit.xml` for the CI test report. The lint job runs `cargo clippy --manifest-path operator/Cargo.toml -- -D warnings`.
+`nix flake check` runs the `nextest`, `clippy`, and `fmt` checks from `operator/nix/default.nix`. It collects no coverage data either.
 
 ## Merging runs
 

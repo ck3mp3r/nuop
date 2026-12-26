@@ -1,8 +1,17 @@
-# Contributing to Nushell Operator
++++
+title = "Contributing"
+description = "Branching, code style, commit conventions, and the pull request workflow."
+weight = 3
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 Thank you for your interest in contributing to the Nushell Operator! This guide covers the contribution process: branching, code style, commit conventions, and the pull request workflow.
 
-For development environment setup, tools, and project structure, see the [Development Guide](README.md).
+For development environment setup, tools, and project structure, see the [Development Guide](@/docs/development/_index.md).
 
 ## Getting Started
 
@@ -62,7 +71,7 @@ For development environment setup, tools, and project structure, see the [Develo
 
 ### Testing
 
-Run the suite with `op-tests` (default profile) or `op-tests-ci` (CI profile, JUnit XML). See [testing.md](testing.md) for the test organization, nextest usage, and the mock/script-execution test patterns.
+Run the suite with `op-tests` (default profile) or `op-tests-ci` (CI profile, JUnit XML). See [testing.md](@/docs/development/testing.md) for the test organization, nextest usage, and the mock/script-execution test patterns.
 
 When writing tests:
 
@@ -74,16 +83,23 @@ When writing tests:
 ### Building and Packaging
 
 ```bash
-# Build the operator binary
+# Build the operator binary and load the image into kind
 op-build
 
-# Build for different architectures (uses Nix cross-compilation)
-nix build .#operator-x86_64-linux
-nix build .#operator-aarch64-linux
-
-# Build container image
-docker build -f operator/docker/Dockerfile operator/ -t nuop:local
+# Build the operator package for the current system
+nix build .#operator
+# or name the system explicitly
+nix build .#packages.<system>.operator
 ```
+
+The release image `operator/docker/Dockerfile` copies the binary from a `nix-result` symlink in the build context. Create that symlink first, then build that Dockerfile:
+
+```bash
+nix build .#operator -o operator/nix-result
+docker build -f operator/docker/Dockerfile operator/ -t ghcr.io/ck3mp3r/nuop:latest
+```
+
+`op-build` needs no Nix symlink: it builds `operator/docker/Dockerfile.dev`, which compiles the binary inside the image.
 
 ### Local Testing with Kubernetes
 
@@ -94,8 +110,7 @@ docker build -f operator/docker/Dockerfile operator/ -t nuop:local
 
 2. **Build and load image**:
    ```bash
-   op-build
-   kind load docker-image nuop:local --name nuop
+   op-build  # builds operator/docker/Dockerfile.dev as ghcr.io/ck3mp3r/nuop:latest, then loads it into kind cluster nuop
    ```
 
 3. **Deploy operator**:
@@ -105,7 +120,8 @@ docker build -f operator/docker/Dockerfile operator/ -t nuop:local
 
 4. **Check logs**:
    ```bash
-   kubectl logs -l app.kubernetes.io/name=nuop -f
+   # the manager names the Deployment <NuOperator-name>-nuop and labels its pods app=<name>
+   kubectl logs -l app=minimal-example-nuop -f
    ```
 
 ## Pull Request Process
@@ -159,4 +175,4 @@ docker build -f operator/docker/Dockerfile operator/ -t nuop:local
 
 ## License
 
-By contributing to this project, you agree that your contributions will be licensed under the same license as the project (see [LICENSE.md](../../LICENSE.md)).
+By contributing to this project, you agree that your contributions will be licensed under the same license as the project (see [LICENSE.md](https://github.com/ck3mp3r/nuop/blob/main/LICENSE.md)).

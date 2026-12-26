@@ -1,0 +1,52 @@
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "docs/**"
+      - "nix/zola.nix"
+      - "flake.nix"
+      - "flake.lock"
+
+name: Build and deploy GH Pages
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: "true"
+      - uses: DeterminateSystems/nix-installer-action@main
+      - run: |
+          cd docs
+          nix develop --no-pure-eval .#zola --command zola check
+
+  build:
+    runs-on: ubuntu-latest
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: "true"
+      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Build the site with the devshell zola
+        run: |
+          cd docs
+          nix develop --no-pure-eval .#zola --command zola build
+      - name: Publish to gh_pages
+        run: |
+          set -euo pipefail
+          GH_PAGES_WT="$RUNNER_TEMP/gh_pages"
+          rm -rf "$GH_PAGES_WT"
+          git fetch origin gh_pages
+          git worktree add --detach "$GH_PAGES_WT" origin/gh_pages
+          rsync -a --delete --exclude '.git' docs/public/ "$GH_PAGES_WT"/
+          touch "$GH_PAGES_WT/.nojekyll"
+          git -C "$GH_PAGES_WT" config user.name "nuop deploy"
+          git -C "$GH_PAGES_WT" config user.email "actions@users.noreply.github.com"
+          git -C "$GH_PAGES_WT" add -A
+          git -C "$GH_PAGES_WT" commit -m "Deploy ${GITHUB_SHA::7} to gh_pages" --allow-empty
+          git -C "$GH_PAGES_WT" push origin HEAD:gh_pages
+          git worktree remove "$GH_PAGES_WT"

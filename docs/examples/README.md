@@ -4,7 +4,7 @@ Working example configurations for the NuOperator CRD. Each operator is self-con
 
 ## Standard Mode Templates
 
-Scripts are bundled into a custom container image at build time. See the [Standard Mode deployment guide](../deployment/standard-mode.md).
+Scripts are bundled into a custom container image at build time. See the [Standard Mode deployment guide](../content/docs/deployment/standard-mode.md).
 
 | Template | Purpose |
 |---------|---------|
@@ -46,7 +46,7 @@ kubectl apply -f templates/custom-crd-operator.yaml
 
 ## Managed Mode Templates
 
-A manager watches `NuOperator` custom resources and provisions managed operator deployments. Scripts are fetched from git sources at runtime. See the [Manager + Managed Mode deployment guide](../deployment/managed-mode.md).
+A manager watches `NuOperator` custom resources and provisions managed operator deployments. Scripts are fetched from git sources at runtime. See the [Manager + Managed Mode deployment guide](../content/docs/deployment/managed-mode.md).
 
 | Example | Purpose |
 |---------|---------|
@@ -232,7 +232,7 @@ To adapt these examples:
 
 ## External Resources
 
-- [NuOperator CRD Reference](../api/nuoperator-crd.md)
-- [Script Development Guide](../scripting/README.md)
-- [Deployment Guide](../deployment/README.md)
-- [Testing Guide](../development/testing.md)
+- [NuOperator CRD Reference](../content/docs/api/nuoperator-crd.md)
+- [Script Development Guide](../content/docs/scripting/tutorial.md)
+- [Deployment Guide](../content/docs/deployment/_index.md)
+- [Testing Guide](../content/docs/development/testing.md)

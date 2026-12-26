@@ -1,4 +1,13 @@
-# Architecture Overview
++++
+title = "Architecture"
+description = "System design, components, and how the operator reconciles resources."
+weight = 2
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 This document provides a comprehensive overview of the Nushell Operator (nuop) architecture, covering its design principles, component interactions, and operational modes.
 
@@ -99,9 +108,9 @@ Each script implements three main functions:
    - Creates a controller for the specified resource kind
    - Starts watching resources matching the configuration
 3. When resources change:
-   - Executes `nu mod.nu reconcile` with resource JSON on stdin
-   - Processes script output and exit codes
-   - Updates resource based on script results
+   - Executes `nu mod.nu reconcile` with the resource as YAML on stdin
+   - Logs the script's stdout and stderr, and reads the exit code
+   - Requeues the resource after the configured interval; the script itself changes the cluster
 
 **Advantages**:
 - Self-contained deployment
@@ -175,7 +184,7 @@ Each script implements three main functions:
                                 ▼
                        ┌─────────────────┐
                        │  Configuration  │
-                       │  JSON Response  │
+                       │  YAML Response  │
                        │  (name, kind,   │
                        │   selectors)    │
                        └─────────────────┘
@@ -187,15 +196,15 @@ Each script implements three main functions:
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Resource      │    │    Nushell      │    │   Script        │
 │   Change Event  │───►│   Interpreter   │───►│   mod.nu        │
-│   (JSON)        │    │   (--stdin)     │    │   reconcile     │
+│   (YAML)        │    │   (--stdin)     │    │   reconcile     │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                                 │
                                 ▼
                        ┌─────────────────┐
-                       │  Updated        │
-                       │  Resource JSON  │
-                       │  + Exit Code    │
+                       │  Exit Code      │
                        │  (0=noop,2=chg) │
+                       │  stdout logged  │
+                       │  stderr logged  │
                        └─────────────────┘
 ```
 
@@ -205,15 +214,15 @@ Each script implements three main functions:
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Resource      │    │    Nushell      │    │   Script        │
 │   Deletion      │───►│   Interpreter   │───►│   mod.nu        │
-│   Event (JSON)  │    │   (--stdin)     │    │   finalize      │
+│   Event (YAML)  │    │   (--stdin)     │    │   finalize      │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                                 │
                                 ▼
                        ┌─────────────────┐
-                       │  Cleaned        │
-                       │  Resource JSON  │
+                       │  Exit Code 0    │
                        │  (finalizer     │
-                       │   removed)      │
+                       │   removed by    │
+                       │   operator)     │
                        └─────────────────┘
 ```
 
@@ -228,19 +237,19 @@ Each script implements three main functions:
 2. Controller Detects Change
    │
    ▼
-3. Execute Script: nu mod.nu reconcile < resource.json
+3. Execute Script: nu --stdin mod.nu reconcile, resource YAML on stdin
    │
    ▼
-4. Process Script Output
-   ├─ Exit Code 0: No changes needed
-   ├─ Exit Code 2: Apply changes from stdout
-   └─ Exit Code 1: Log error and requeue
+4. Log stdout and stderr, then read the exit code
+   ├─ Exit Code 0: No changes — requeue after requeue_after_noop
+   ├─ Exit Code 2: Changes made — requeue after requeue_after_change
+   └─ Any other code: Log error and requeue after 300 s
    │
    ▼
-5. Update Resource Status
+5. The script has applied its own cluster changes
    │
    ▼
-6. Schedule Next Reconciliation (if configured)
+6. Schedule Next Reconciliation
 ```
 
 ### Manager + Managed Mode Resource Flow
@@ -272,71 +281,53 @@ Each script implements three main functions:
 {
   name: "script-name",           # Unique identifier
   kind: "ConfigMap",             # K8s resource kind
-  apiVersion: "v1",              # API version
+  version: "v1",                 # API version
   group: "",                     # API group (optional)
-  labelSelector: {               # Resource filtering
+  labelSelectors: {              # Label filtering (optional)
     "app": "my-app"
   },
-  finalizer: "example.com/finalizer",  # Cleanup handling
-  requeueAfterSeconds: 300       # Requeue interval
+  fieldSelectors: {},            # Field filtering (optional)
+  finalizer: "example.com/finalizer",  # Cleanup handling (optional)
+  namespace: null,               # Parsed, never read; the controller watches all namespaces
+  requeue_after_change: 10,      # Requeue interval after changes (seconds)
+  requeue_after_noop: 300        # Requeue interval when no changes (seconds)
 }
 ```
 
 ### Resource Processing
 
-**Input** (stdin):
-```json
-{
-  "apiVersion": "v1",
-  "kind": "ConfigMap",
-  "metadata": {
-    "name": "example",
-    "namespace": "default",
-    "labels": {...},
-    "annotations": {...}
-  },
-  "data": {...}
-}
+**Input** (stdin, YAML):
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: example
+  namespace: default
+  labels: {...}
+  annotations: {...}
+data: {...}
 ```
 
-**Output** (stdout):
-```json
-{
-  "apiVersion": "v1",
-  "kind": "ConfigMap",
-  "metadata": {
-    "name": "example",
-    "namespace": "default",
-    "labels": {...},
-    "annotations": {...}
-  },
-  "data": {...}
-}
-```
+**Output** (stdout): logged only. The script does not return a modified resource; it applies its changes to the cluster itself.
 
 ## Error Handling
 
 ### Script Execution Errors
 
-1. **Exit Code 1**: Script error
+1. **Exit code other than 0 or 2**: Script error
    - Log error message
-   - Requeue with backoff
-   - Update resource status if possible
+   - Requeue after a flat 300 s (`error_policy` in `reconciler/controller.rs`)
 
-2. **Invalid JSON Output**: Parse error
-   - Log parse error
-   - Requeue with backoff
-   - No resource changes applied
+2. **Script cannot start**: missing script file or `nu` process failure
+   - Log error message
+   - Requeue after a flat 300 s
 
-3. **Script Timeout**: Execution timeout
-   - Kill script process
-   - Log timeout error
-   - Requeue with backoff
+3. **Script Timeout**: none. The operator sets no timeout on the script process
 
 ### Controller Errors
 
 1. **Kubernetes API Errors**:
-   - Network failures: Retry with exponential backoff
+   - Network failures: Retry after a flat 300 s (`error_policy`)
    - Permission errors: Log and skip resource
    - Resource conflicts: Retry with fresh resource version
 

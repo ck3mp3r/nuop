@@ -1,4 +1,13 @@
-# Script Development Guide
++++
+title = "Script Development Tutorial"
+description = "Write your first operator script: mod.nu, config, reconcile, and finalize."
+weight = 1
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 This guide covers how to create custom Nushell operator scripts for the Nushell Operator (nuop).
 
@@ -52,7 +61,7 @@ def "main config" [] {
         },
         fieldSelectors: {},         # Optional: filter resources by fields
         finalizer: "my-operator.example.com/finalizer",
-        namespace: null,            # Optional: limit to specific namespace
+        namespace: null,            # Parsed but not used; the controller watches all namespaces
         requeue_after_change: 10,   # Requeue interval after changes (seconds)
         requeue_after_noop: 300     # Requeue interval when no changes (seconds)
     } | to yaml
@@ -114,10 +123,10 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: my-operator
 data:
-  key: value' | nu docs/examples/my-operator/scripts/mod.nu reconcile
+  key: value' | nu --stdin docs/examples/my-operator/scripts/mod.nu reconcile
 ```
 
 ## Next Steps
 
-- [Script API Reference](api-reference.md) — the config/reconcile/finalize protocol, field table, exit codes, environment variables, patterns, and debugging
-- [Examples](examples.md) — complete working scripts you can copy
+- [Script API Reference](@/docs/scripting/api-reference.md) — the config/reconcile/finalize protocol, field table, exit codes, environment variables, patterns, and debugging
+- [Examples](@/docs/scripting/examples.md) — complete working scripts you can copy

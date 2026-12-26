@@ -1,4 +1,13 @@
-# NuOperator CRD Reference
++++
+title = "NuOperator CRD Reference"
+description = "Every field of the NuOperator custom resource definition, with examples."
+weight = 1
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 The `NuOperator` Custom Resource Definition (CRD) is used in Manager + Managed mode to define script-based Kubernetes operators. This reference covers all fields and their usage.
 
@@ -398,6 +407,6 @@ The `status` field is managed by the operator and reflects the current state of 
 
 ## Related Documentation
 
-- **[Script Development Guide](../scripting/README.md)** - How to write operator scripts
-- **[Examples](../examples/README.md)** - Complete NuOperator configurations
-- **[Deployment Guide](../deployment/README.md)** - Production deployment practices
+- **[Script Development Guide](@/docs/scripting/tutorial.md)** - How to write operator scripts
+- **[Examples](@/docs/examples/_index.md)** - Complete NuOperator configurations
+- **[Deployment Guide](@/docs/deployment/_index.md)** - Production deployment practices

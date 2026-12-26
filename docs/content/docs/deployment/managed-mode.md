@@ -1,4 +1,13 @@
-# Manager + Managed Mode Deployment
++++
+title = "Manager + Managed Mode"
+description = "Deploy a manager that dynamically provisions operators from NuOperator custom resources."
+weight = 2
+draft = false
+template = "docs/page.html"
+
+[extra]
+toc = true
++++
 
 Deploy a manager that dynamically provisions operators based on `NuOperator` custom resources. Use this mode for platform teams, multi-tenant clusters, and runtime script updates.
 
@@ -144,7 +153,7 @@ The Helm chart gates the CRD rule behind `rbac.crdAutoInstall` (default `false`)
 
 ## Related Documentation
 
-- [Deployment Overview](README.md)
-- [Standard Mode](standard-mode.md)
-- [Automatic CRD Installation](crd-auto-installation.md)
-- [Script Development Guide](../scripting/README.md)
+- [Deployment Overview](@/docs/deployment/_index.md)
+- [Standard Mode](@/docs/deployment/standard-mode.md)
+- [Automatic CRD Installation](@/docs/deployment/crd-auto-installation.md)
+- [Script Development Guide](@/docs/scripting/tutorial.md)

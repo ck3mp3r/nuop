@@ -86,10 +86,10 @@ async fn test_create_or_patch_deployment_create_scenario() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
@@ -189,10 +189,10 @@ async fn test_create_or_patch_deployment_patch_scenario() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 
@@ -267,10 +267,10 @@ async fn test_create_or_patch_deployment_no_change_scenario() {
             )])),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             ..Default::default()
-        }),
+        },
         ..Default::default()
     };
 

@@ -21,7 +21,7 @@ pub fn get_managed_controllers(
             File::open(m)
                 .map_err(|e| error!("Failed to load mapping {:?}: {}", m, e))
                 .ok()
-                .and_then(|f| match serde_yaml::from_reader(BufReader::new(f)) {
+                .and_then(|f| match noyalib::from_reader(BufReader::new(f)) {
                     Ok(m) => Some(m),
                     Err(e) => {
                         error!("Failed to parse {:?}: {}", m, e);

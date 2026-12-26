@@ -25,7 +25,7 @@ pub(crate) fn generate_mapping_configmap(
 
     for mapping in mappings {
         let name = mapping.name.replace("/", "-");
-        let yaml = match serde_yaml::to_string(&mapping) {
+        let yaml = match noyalib::to_string(&mapping) {
             Ok(yaml_string) => yaml_string,
             Err(e) => {
                 tracing::error!("Failed to serialize mapping to YAML: {:?}", e);
@@ -65,7 +65,7 @@ pub(crate) fn generate_source_configmap(
 
     for source in sources {
         let name = source.path.replace("/", "-");
-        let yaml = match serde_yaml::to_string(source) {
+        let yaml = match noyalib::to_string(source) {
             Ok(yaml_string) => yaml_string,
             Err(e) => {
                 tracing::error!("Failed to serialize source to YAML: {:?}", e);

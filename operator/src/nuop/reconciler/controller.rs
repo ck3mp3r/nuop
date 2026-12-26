@@ -45,7 +45,7 @@ async fn run_delegate<E>(
 where
     E: CommandExecutor,
 {
-    let input_data = serde_yaml::to_string(obj)
+    let input_data = noyalib::to_string(obj)
         .map_err(|e| to_kube_error(&e.to_string(), "Failed to serialize object", 500))?;
 
     debug!("Input data: {:?}", input_data);

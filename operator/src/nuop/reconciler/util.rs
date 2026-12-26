@@ -22,7 +22,7 @@ pub fn get_script_config(script: &PathBuf) -> Result<Config> {
 
     debug!("Config: {:?}", config_str);
 
-    let config: Config = serde_yaml::from_str(&config_str)
+    let config: Config = noyalib::from_str(&config_str)
         .context("Failed to deserialize script output into Config")?;
 
     Ok(config)
