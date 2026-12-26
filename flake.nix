@@ -59,16 +59,10 @@
           };
       in {
         packages = operatorPackages.packages;
+        checks = operatorPackages.checks;
 
-        devShells.default = mkShellFromConfig (devShellConfig
-          // {
-            packages = devShellConfig.packages ++ [operatorPackages.toolchain];
-          });
-
-        devShells.ci = mkShellFromConfig (ciShellConfig
-          // {
-            packages = ciShellConfig.packages ++ [operatorPackages.toolchain];
-          });
+        devShells.default = mkShellFromConfig devShellConfig;
+        devShells.ci = mkShellFromConfig ciShellConfig;
 
         formatter = pkgs.alejandra;
       };

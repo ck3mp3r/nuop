@@ -6,23 +6,22 @@
   cargoLock,
   overlays,
 }: let
-  supportedTargets = ["x86_64-linux" "aarch64-linux"];
-
-  packages = inputs.rustnix.lib.rust.buildTargetOutputs {
+  build = inputs.rustnix.lib.rust.buildTargetOutputs {
     inherit
       cargoToml
       cargoLock
       overlays
-      pkgs
       system
-      supportedTargets
       ;
     nixpkgs = inputs.nixpkgs;
     src = ../.;
-    packageName = "operator";
-    archiveAndHash = false;
-    installData = {};
-    extraArgs = {doCheck = false;};
+    pname = "operator";
+    finalArgs = {doCheck = false;};
+    checks = {
+      nextest = {nativeCheckInputs = [pkgs.nushell];};
+      clippy = {};
+      fmt = {};
+    };
   };
 
   toolchain = inputs.rustnix.lib.rust.mkToolchain {
@@ -30,5 +29,6 @@
     extras = ["rustfmt" "clippy" "rust-analyzer" "llvm-tools-preview"];
   };
 in {
-  inherit packages toolchain;
+  inherit (build) packages checks;
+  inherit toolchain;
 }
