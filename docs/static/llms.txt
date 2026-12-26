@@ -1,0 +1,39 @@
+# nuop documentation
+
+> Nushell Operator — build Kubernetes controllers from Nushell scripts: the mod.nu protocol, the deployment modes, and the development workflow.
+
+## Start here
+
+- [nuop documentation](https://ck3mp3r.github.io/nuop/): what nuop is, the four things it gives you, and where the rest of the site starts.
+
+## Getting started
+
+- [Quick Start](https://ck3mp3r.github.io/nuop/docs/getting-started/quick-start/): clone nuop, run the test suite, and pick a deployment mode.
+- [Architecture](https://ck3mp3r.github.io/nuop/docs/getting-started/architecture/): system design, components, and how the operator reconciles resources.
+
+## Deployment
+
+- [Standard Mode](https://ck3mp3r.github.io/nuop/docs/deployment/standard-mode/): deploy self-contained operators with scripts bundled into a custom container image.
+- [Manager + Managed Mode](https://ck3mp3r.github.io/nuop/docs/deployment/managed-mode/): deploy a manager that dynamically provisions operators from NuOperator custom resources.
+- [Automatic CRD Installation](https://ck3mp3r.github.io/nuop/docs/deployment/crd-auto-installation/): install CRDs from /sources/**/crds/ before controllers start.
+
+## Scripting
+
+- [Script Development Tutorial](https://ck3mp3r.github.io/nuop/docs/scripting/tutorial/): write your first operator script — mod.nu, config, reconcile, and finalize.
+- [Script API Reference](https://ck3mp3r.github.io/nuop/docs/scripting/api-reference/): the script protocol — YAML on stdin, exit codes, the config record, and environment variables.
+- [Script Examples](https://ck3mp3r.github.io/nuop/docs/scripting/examples/): working operator scripts you can copy: config-replicator, secret-cloner, cockroachdb-dev.
+
+## Examples
+
+- [Examples](https://ck3mp3r.github.io/nuop/docs/examples/): manifests for Standard and Managed modes, and the full operator examples.
+
+## Development
+
+- [Development](https://ck3mp3r.github.io/nuop/docs/development/): environment setup, the op-* tools, and the local workflow.
+- [Testing](https://ck3mp3r.github.io/nuop/docs/development/testing/): test organization, nextest profiles, and the mock and script-execution test patterns.
+- [Code Coverage](https://ck3mp3r.github.io/nuop/docs/development/coverage/): measure coverage with cargo-llvm-cov and integrate it with CI.
+- [Contributing](https://ck3mp3r.github.io/nuop/docs/development/contributing/): branching, code style, commit conventions, and the pull request workflow.
+
+## Reference
+
+- [NuOperator CRD Reference](https://ck3mp3r.github.io/nuop/docs/api/nuoperator-crd/): every field of the NuOperator custom resource definition, with examples.

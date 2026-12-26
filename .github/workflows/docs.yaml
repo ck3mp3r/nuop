@@ -3,9 +3,6 @@ on:
   push:
     paths:
       - "docs/**"
-      - "nix/zola.nix"
-      - "flake.nix"
-      - "flake.lock"
 
 name: Build and deploy GH Pages
 jobs:
